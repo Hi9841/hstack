@@ -5,13 +5,15 @@ description: Optimize CI latency and cost without loss of check coverage. Use fo
 
 # OPCI
 
-Target a PR verdict in under 2 minutes at p50 and under 3 minutes at p95.
+Target a PR verdict in under 1 minute at p50 and under 2 minutes at p95.
+
+The reference pipeline reached a full CI run under 1 minute. It replaced Vitest with `bun test`, `tsc` with `bun check`, Oxlint with `bun lint`, and Oxfmt with `bun fmt`. It used recorded test times for shards and selected tests by PR diff. Backend tests built the app once per process. Lint, type checks, builds, and tests ran in parallel.
 
 ## Protect the merge gate
 
 Require the full suite on the merge queue candidate before it can reach the default branch. Limit affected-project selection to PR feedback. Verify that the queue triggers the full suite and that branch protection requires its result.
 
-Preserve check coverage, first-attempt failures, and existing test deadlines. Fix flaky checks at their source. If the full merge gate is absent, keep PR checks complete until the gate works.
+Preserve or expand lint rules and required checks. Keep automatic retries disabled and report failures on the first attempt. Keep the current test deadlines and run every test in the full suite. Fix flaky checks at their source. If the full merge gate is absent, keep PR checks complete until the gate works.
 
 ## Measure the baseline
 
@@ -26,26 +28,39 @@ Preserve check coverage, first-attempt failures, and existing test deadlines. Fi
 
 | Area | Default target | Candidate change |
 | --- | --- | --- |
-| Runner queue | Under 10 seconds | Compare faster runners, including Blacksmith for GitHub Actions. Include short jobs in the comparison. Cancel superseded runs for the same PR. Keep merge queue runs independent. |
-| Setup | Under 30 seconds and over 95% PR cache hits | Seed caches from the default branch. Compare a package cache with an installed dependency cache. Key the latter by lockfile, platform, and runtime. Keep full history where diff selection needs it. Measure a blobless clone. |
-| Lint | Under 5 seconds | Compare Oxlint with the current linter. Check rule and plugin coverage before removal. |
-| Type check | Under 5 seconds | Compare supported fast checkers with the current compiler. Verify project references and diagnostics. |
-| Format and install | Measure separately | Compare Oxfmt and, where repository rules permit it, Bun. Keep lockfile and install semantics reproducible. |
-| Tests | Under 60 seconds per shard | Measure larger runners before you add shards. Balance shards by duration and match workers to available cores. Give each shard its own database. |
-| Local pre-push | Under 9 seconds | Check format and lint on changed files. Type-check affected projects with their dependencies. |
+| Runner queue | Under 5 seconds | Use warm Blacksmith runners for GitHub Actions if measurements support the switch for long and short jobs. Cancel superseded runs for the same PR. Keep merge queue runs independent. |
+| Setup | Under 15 seconds and over 95% PR cache hits | Put the toolchain in the runner image. Seed caches from the default branch. Cache `node_modules` by lockfile, platform, and runtime. Use a blobless clone (`filter: blob:none`) with the history that diff selection needs. |
+| Slowest job | Under 35 seconds | Run lint, type checks, builds, and tests in parallel. Combine short checks in one job if it reports every failure. |
+| Lint | Under 1 second | Use `bun lint` with the existing `.oxlintrc.json`. Enable all applicable rules. Verify rule and plugin coverage. |
+| Format | Under 1 second | Use `bun fmt`. Verify file coverage and format checks. |
+| Type check | Under 5 seconds | Use `bun check` with TypeScript 7. Verify project references and diagnostics. |
+| Tests | Under 30 seconds per shard | Use `bun test`. Measure test coverage and verify isolation before you switch. |
+| Local hooks | Under 9 seconds | Use `hk` hooks. Format and lint staged files in pre-commit. Run the same check as CI in pre-push. |
 
-Run independent lint, type-check, build, and test jobs in parallel when this reduces verdict time. Move independent migration checks or app tests off the longest job sequence if the split saves time.
+Keep each required job independent where possible. Move independent migration checks or app tests off the longest job sequence if the split saves time.
 
-For Vitest shared-process tests, verify cleanup before you disable isolation. Reset shared state after each file. Run randomized orders and record the seeds. Document the cleanup requirements in the repository instructions.
+Keep `vitest` imports during the Bun migration if the compatibility layer preserves their behavior. Isolate modules within a process. Verify cleanup before you remove process isolation. Reset shared state after each file. Run tests in random order and record the seeds.
 
-For affected-project selection, check the merge base, transitive dependencies, and shared configuration. Compare the selection with a full run for representative changes. In a disposable branch, place a known failure in an indirectly affected project and confirm that the required check fails. Use the full suite when selection lacks sufficient inputs.
+In backend tests, build the app once per process. Reset mutable state between tests. Document cleanup requirements in the repository instructions.
 
-Compare old and new tools side by side on the same revisions. Record checks or diagnostics the replacement misses. Keep the existing tool or run a supplemental check if coverage would fall. Confirm command support for the installed version before you adopt a tool.
+Measure the benefit of more cores before you add shards. Match workers to the available cores. Give each shard its own disposable database. Split any test file that takes more than 20 seconds.
 
-Use real CI runs to compare the same workload and runner conditions. Include warm and cold caches where relevant. Enforce stable budgets with a separate failing check. Use CI service metrics for queue time, which the queued job cannot measure itself. Preserve test deadlines and report the phase that exceeded its budget.
+Record each file's time on every full run of the default branch. Use those times to balance shards. Verify that the full run executes every test file exactly once across all shards.
+
+On PRs, run the tests that the diff can reach. Use the merge base and include transitive dependencies. Document the inputs that require a full run, such as shared configuration or missing dependency data. Compare the selection with a full run for representative changes.
+
+On a disposable branch, introduce a known failure in an indirectly affected test. Verify that the PR check catches the failure. Then force the selector to omit the test. Verify that the full merge gate still fails.
+
+For two weeks, record each test failure that you fix. Classify each failure as a regression or a change with no effect on behavior. Remove a test only if it protects no behavior. Record the patterns to avoid in `AGENTS.md`. Retain tests for authorization, privacy, migrations, and concurrency.
+
+Use Bun for installs and scripts where repository rules permit it. Keep installs reproducible. Confirm that the installed version supports each command. If a command requires a canary, pin the exact version.
+
+Compare old and new tools on the same revisions. Record each missing check or diagnostic. If you find a coverage gap, keep the old tool or add a check. After you verify coverage, remove redundant npm, Yarn, pnpm, Prettier, ESLint, Oxlint, Oxfmt, Vitest, and Jest dependencies and configuration.
+
+Use real CI runs to compare the same workload and runner conditions. Include warm and cold caches where relevant. Fail the required budget check if any job exceeds its budget. Use CI service metrics for queue time. Report the phase that exceeded its budget.
 
 ## Deliver the changes
 
 Use one small PR per independently verified change when the user authorizes PRs. Include before-and-after results in each PR. Complete independent work before you group requests for new accounts, secrets, or paid capacity. Include estimated monthly cost for each paid option.
 
-Report before-and-after PR p50 and p95, billed runner time, and monthly cost. Label estimates and list targets that remain open. Include the evidence that the merge queue ran the full suite.
+Report total CI time, PR p50 and p95, billed runner time, and monthly cost before and after each change. Label estimates and list open targets. Include evidence that the merge queue ran the full suite.
