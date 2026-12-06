@@ -92,7 +92,6 @@ npx skills add Hi9841/hstack
 - [`security-audit`](skills/security-audit/SKILL.md)
 - [`simplified-technical-english`](skills/simplified-technical-english/SKILL.md)
 - [`stack-diagram`](skills/stack-diagram/SKILL.md)
-- [`teach-duo`](skills/teach-duo/SKILL.md)
 - [`typescript-best-practices`](skills/typescript-best-practices/SKILL.md)
 - [`unslop`](skills/unslop/SKILL.md)
 - [`untangle-codebase`](skills/untangle-codebase/SKILL.md)
