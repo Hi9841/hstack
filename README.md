@@ -42,6 +42,7 @@ npx skills add Hi9841/hstack
 
 - [`12-yos-agent`](skills/12-yos-agent/SKILL.md)
 - [`abuse-fraud-review`](skills/abuse-fraud-review/SKILL.md)
+- [`ambition`](skills/ambition/SKILL.md)
 - [`audit-agents`](skills/audit-agents/SKILL.md)
 - [`audit-animations`](skills/audit-animations/SKILL.md)
 - [`axi`](skills/axi/SKILL.md)
