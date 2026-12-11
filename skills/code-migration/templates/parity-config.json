@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "contract": "migration/cases.json",
+  "original": [],
+  "candidate": [],
+  "replay": {
+    "mode": "off",
+    "input": null
+  },
+  "merge": "manual",
+  "cutoverChecks": []
+}

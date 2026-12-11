@@ -1,5 +1,7 @@
 # Claude Code Migration Kit
 
+For new migrations, start with [the contract workflow](SKILL.md). The manual below applies only to projects that selected the six-step workflow.
+
 A starter kit for running large-scale language migrations with Claude Code: the
 prompts, templates, and scripts behind the process described in
 **How Anthropic runs large-scale code migrations with Claude Code**.

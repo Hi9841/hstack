@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "contract": "cases.json",
+  "original": [
+    "uv",
+    "run",
+    "--offline",
+    "--no-project",
+    "python",
+    "original.py"
+  ],
+  "candidate": [
+    "node",
+    "candidate.mjs"
+  ],
+  "replay": {
+    "mode": "recorded",
+    "input": "recording.json"
+  },
+  "merge": "manual",
+  "cutoverChecks": []
+}

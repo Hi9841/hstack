@@ -1,0 +1,18 @@
+[
+  {
+    "id": "reserve-one",
+    "source": "original stock test: successful reservation",
+    "state": {
+      "stock": 2
+    },
+    "requests": [
+      1
+    ],
+    "checks": {
+      "accepted": [
+        true
+      ],
+      "stock": 1
+    }
+  }
+]

@@ -1,5 +1,7 @@
 # Operating manual for Claude Code sessions in this repository
 
+For new migrations, start with [the contract workflow](SKILL.md). The manual below applies only to projects that selected the six-step workflow.
+
 You are working inside the Claude Code Migration Kit, or inside a repository
 that has adopted it. Read this before acting on any migration request.
 

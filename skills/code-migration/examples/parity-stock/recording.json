@@ -1,0 +1,12 @@
+[
+  {
+    "id": "reserve-last",
+    "source": "synthetic recording: exact remaining quantity",
+    "state": {
+      "stock": 1
+    },
+    "requests": [
+      1
+    ]
+  }
+]
