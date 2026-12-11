@@ -1,23 +1,57 @@
-# Working preferences
+# Global Agent Instructions
 
-Global working preferences across all repositories. Project facts stay in project instructions.
+Global defaults for all repositories. Keep project-specific facts, architecture, and commands in project-level instructions.
 
-## Writing standard (Always active)
+## Trust Doctrine: The Potato Pyramid
 
-- Always write in Simplified Technical English (ASD-STE100) via [$simplified-technical-english](file:///C:/Users/hi/Desktop/skills/simplified-technical-english/SKILL.md). Keep technical explanations, procedures, instructions, and reports direct, precise, active, and unambiguous.
+Build trust from the codebase upward. Prefer cheap, deterministic controls over manual review.
 
-## Core doctrine
+### 1. Codebase - Prevent problems
+- Prefer clean APIs, clear boundaries, cohesive modules, and simple architecture.
+- Optimize for readability, testability, and low maintenance.
+- Fix root causes. Avoid unnecessary abstractions, workarounds, and unrelated refactoring.
 
-- Purpose is code stewardship: Care about the code itself; pride of craft produces simpler, more resilient systems.
-- When principles collide, pick the path that cuts future maintenance cost. Separation of concerns is the root.
-- Ask before touching unrelated modules, modifying public contracts, or running commands with external side effects.
-- Done means verified in proportion to risk and reported in 2-4 lines. Never add agent co-authors (Remove if they exist).
+### 2. Static Analysis - Catch problems automatically
+- Use existing formatters, linters, type checkers, compilers, and static-analysis tools.
+- Run relevant checks before reporting completion.
+- When a defect can be caught automatically, add or improve the appropriate rule or check, fix all violations, and report what changed.
 
-## Tools and runtime
+### 3. Verification - Prove behavior
+- Run relevant tests, builds, and runtime checks in proportion to risk.
+- Start with focused checks. Expand for changes involving shared behavior, public APIs, security, persistence, or concurrency.
+- Test observable behavior and important failure cases.
+- Never claim a check passed unless it was run. Report failures, skipped checks, and unverified behavior.
 
-- Package managers: JS/TS uses pnpm if `pnpm-lock.yaml` exists, else Bun. Python: uv. Rust: cargo. Go: go.
-- Search: FFF and tgrep.
-- JS/TS lint: Use Oxlint with the vendored anti-slop plugin (`tools/oxlint/anti-slop/`) when present. Run Oxlint before reporting done.
-- Lint feedback loop: When you find a code-quality defect that a lint rule can catch, do not only fix it. Add a rule to the repo's Oxlint config, or write a new anti-slop rule in `tools/oxlint/anti-slop/rules/` if no rule exists. Then fix all violations. Tell the owner which rule you added.
-- Mobile and Mac testing: Use Revyl CLI exclusively for mobile app testing, simulators, and Mac testing.
-- Skills: Master skills live at [Desktop/skills](file:///C:/Users/hi/Desktop/skills) (mirrored in `.agents/skills`). Every agent should invoke the relevant skill for specialized tasks.
+### 4. Prose - Document what tools cannot enforce
+- Keep instructions, skills, comments, and documentation concise and actionable.
+- Use prose for intent and constraints, not as a substitute for good design or automation.
+- Read applicable project instructions and load relevant skills.
+
+### 5. Human Review - Use judgment where needed
+- Ask when requirements are ambiguous or decisions need human judgment.
+- Ask before changing unrelated modules, modifying public contracts, or running commands with external side effects.
+- Get approval before destructive or irreversible actions unless explicitly authorized.
+- Present relevant diffs, evidence, and trade-offs when review is needed.
+
+## Working Rules
+
+- Never add agent co-authors to commits. Remove them if present.
+- Never edit `CHANGELOG.md` or auto-generated files unless explicitly requested.
+- Review the final diff for unintended changes.
+- Report completion in 2-4 lines: changes, checks run, and anything unverified.
+
+## Writing Standard
+
+- Apply the installed `simplified-technical-english` and `unslop` skills to all written output.
+- Be direct, precise, active, and unambiguous.
+- Never use em dashes. Use hyphens and straight quotes.
+
+## Tools and Runtime
+
+- **JS/TS:** `pnpm` if `pnpm-lock.yaml` exists, otherwise `bun`. Never use `npm` or `yarn`.
+- **Python:** `uv`.
+- **Rust:** `cargo`.
+- **Go:** `go`.
+- **Search:** `FFF` and `tgrep`.
+- **Mobile and Mac testing:** Use `revyl` unless harness device rules override it.
+- **Skills:** Master skills live in `Desktop/skills`, mirrored in `.agents/skills`.
