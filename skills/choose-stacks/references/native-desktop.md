@@ -7,7 +7,7 @@ Use this file when the product is a desktop application with GPU-drawn UI and no
 | Option | Language | What it is | Pick when |
 | --- | --- | --- | --- |
 | GPUI | Rust | Zed's GPU UI framework. crates.io has `gpui` 0.2.2, which is far behind Zed `main`. | You want the most proven GPU UI model and accept Zed-driven API changes. |
-| GPUI Kit | Rust | A component and theme layer on GPUI (75+ components, 38 theme presets). | You want finished components on GPUI. Use the `build-gpui-apps` skill for the work. |
+| GPUI Kit | Rust | A component and theme layer on GPUI (75+ components, 38 theme presets). | You want finished components on GPUI. |
 | GPUI Fast | Rust | A GPUI build consumed as `gpui = { package = "gpui-fast" }`. The zgx benchmarks call it the faster of two GPUI configurations. | The app is already on GPUI and needs more speed. Check the source and the license first: no public crate page was found on 2026-11-08. |
 | zgx | Rust, or Luau scripts | Retained-mode GUI with fine-grained signals, wgpu renderer (Metal, Direct3D 12, Vulkan), flexbox and grid layout, Luau hot reload. MIT, repo `zeronsh/zgx`. Version 0.1: young, API still changes. | Idle cost and memory matter, you want hot reload, and you accept an early API. |
 | MyGo | Go | Pure Go desktop framework, no cgo. Native UI is drawn on the GPU (Metal, Direct3D 11, OpenGL). A system web view is optional. MIT, repo `egoist/mygo`. | The team prefers Go, wants a single static binary, and the UI is not very large. |
@@ -35,4 +35,4 @@ When no requirement decides: Rust team, finished components wanted, GPUI Kit. Go
 - Benchmarks from a framework's own repository are vendor claims. The zgx comparisons are run by the zgx author on macOS. Reproduce on the target OS with the real screen before you quote a number (see the `benchmark-checklist` skill).
 - Keep domain logic out of the UI layer so the GUI framework can change later.
 - Name unresolved evidence in the answer: untested OS, untested IME or accessibility, unverified licenses, version drift.
-- GPUI work: follow `build-gpui-apps`. Ask before adopting GPUI Kit.
+- GPUI work: ask before adopting GPUI Kit.

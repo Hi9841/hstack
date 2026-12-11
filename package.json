@@ -10,6 +10,7 @@
   },
   "files": [
     "bin",
+    "skill-sources.json",
     "skills",
     "agents",
     "AGENTS.md",

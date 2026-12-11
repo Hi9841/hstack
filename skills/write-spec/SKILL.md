@@ -1,6 +1,6 @@
 ---
 name: write-spec
-description: Break large features into independently verifiable, human-reviewable slices under a feature directory in specs/. Use for risky or multi-step feature work that needs upfront questioning, API seams, browser-playable checkpoints, HTML visualizations, screenshot gates, staged implementation plans, recursive fog-of-war reslicing, or proactive research into reference implementations/best practices before slicing. Pairs with your project's verification harness and screenshot gates (the browser checkpoints), [refactor-clean](../refactor-clean/SKILL.md) (review the materialized spec so the plan describes one-owner architecture, not the feature bolted on), [screenshot-critique](../../visual/screenshot-critique/SKILL.md) and [compare-screenshots](../../visual/compare-screenshots/SKILL.md) (the visual gates), and a code-review pass (audit each slice before it lands).
+description: Break risky features into testable implementation slices. Use when a change needs design decisions, dependency ordering, or visual acceptance checks before implementation.
 ---
 
 # Write Spec
@@ -126,15 +126,15 @@ whole feature is done.
    better-justified call and record the genuine alternative for the human. Where
    the drafts independently agree you're on firm ground; where they split is
    where to think hardest. When the feature has any visual surface, make
-   [screenshot-critique](../../visual/screenshot-critique/SKILL.md) a standing
+   a screenshot review a standing
    verification gate in the README so every visual slice inherits it: the spec
-   must tell the implementing agent to run an unbiased screenshot-critique as the
+   must tell the implementing agent to run a screenshot review against the acceptance criteria as the
    last check on any visual shot before accepting it. Whenever a slice has
    something to compare its shot against — a prior look it changes, or a
    reference/inspiration image added for the feature — the spec must also name
-   [compare-screenshots](../../visual/compare-screenshots/SKILL.md) as the gate
-   that judges candidate-against-target: the telemetry and less-wrong verdict
-   that screenshot-critique's single-shot eyes do not give.
+   a side-by-side comparison as the gate
+   that judges candidate-against-target: the measurements and visible differences
+   that a review of the candidate alone cannot show.
 5. **Recursive fog audit:** review the canonical graph slice by slice. For any
    slice with hidden variables, broad verbs ("make it realistic", "match the
    reference", "add the backend"), missing research, or more than one visual
@@ -147,8 +147,7 @@ whole feature is done.
    slice file or the slice needs another pass.
 6. **Materialize:** create `specs/<feature>/` when the feature has more than
    one slice or needs assets/visualizations.
-7. **Refactor-clean the plan:** run [refactor-clean](../refactor-clean/SKILL.md)
-   over the materialized spec — the plan is architecture too, and it must describe
+7. **Review the planned architecture:** inspect the written spec — the plan is architecture too, and it must describe
    the shape the codebase would want if designed today, not the old shape with the
    feature bolted on. Name each concept that should have one owner (projection,
    environment, data contract, renderer phase, state machine, test oracle) and
@@ -237,14 +236,14 @@ Each slice file answers:
 - What tests, scenarios, screenshots, probes, or perf gates verify it?
 - If the slice produces any visual shot (screenshot, GIF, contact sheet, or
   on-screen render), the slice file must instruct the implementing agent to run
-  [screenshot-critique](../../visual/screenshot-critique/SKILL.md) as the last
+  a screenshot review as the last
   check before the slice is accepted — an unprimed second opinion the regression
   gates and the implementer's own inspection cannot supply. Write this as an
   explicit verification step in the slice, not as a passing mention.
 - If the slice's shot has a target to compare against — a prior look it changes,
   or a reference/inspiration image added for the feature — the slice file must
   also instruct the agent to use
-  [compare-screenshots](../../visual/compare-screenshots/SKILL.md) to judge
+  a side-by-side comparison to judge
   candidate-against-target: telemetry plus a less-wrong verdict, not a check that
   the shot matches the reference. Write it as an explicit step too.
 - For visual slices with a reference image, state the **slice variable** and the
@@ -257,15 +256,15 @@ Each slice file answers:
   deliberately left open (internal structure, naming, reversible cosmetic
   calls). Everything else must be resolved by the slice: an unlisted decision
   the implementer has to invent is a spec gap that lands in the decisions ledger
-  ([audit-decisions](../audit-decisions/SKILL.md)), not implementer discretion.
+  for the owner to resolve.
 - What must stay green?
 - What feedback from the human would change this slice?
 - If the slice has a human review checkpoint, the slice file must frame it as
   **non-blocking**: tell the implementing agent to open the shots for the user
-  with [preview-shots](../../visual/preview-shots/SKILL.md), give a short window
+  with the project's preview tool, give a short window
   (~5 min) for a response, and — if the user stays silent — decide on the
   evidence, record the decision and rationale in the spec, close the opened shots
-  (preview-shots cleans up Preview, so an overnight run never piles up windows),
+  that the agent opened,
   and proceed. Implementation never stalls waiting on sign-off; the checkpoint is
   a chance to course-correct a reversible call, not a gate that blocks the build.
 
@@ -293,6 +292,4 @@ The feature plan is done when a fresh agent can start at slice 1 without the
 conversation, and the human can review the roadmap without reverse-engineering
 a wall of text.
 
-Once the slices have all shipped, [close-spec](../close-spec/SKILL.md) archives
-the plan to `specs/done/` and rewrites it from a build ladder into a durable
-rationale record.
+Once all slices ship, archive the plan in `specs/done/`. Keep the decisions that explain the shipped design.

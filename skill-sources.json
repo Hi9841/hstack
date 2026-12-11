@@ -1,0 +1,122 @@
+{
+  "localOverrides": {
+    "gestures": "Omit the referral to pick-ui-library, which is not installed in hstack.",
+    "ian-xiaohei-scenes": "Omit the referral to ian-xiaohei-illustrations, which is not installed in hstack.",
+    "prototype": "Omit the referral to pick-ui-library, which is not installed in hstack.",
+    "unslop": "Keep local frontmatter to enforce the owner's always-active writing rule."
+  },
+  "sources": {
+    "0xpili/simplified-technical-english": {
+      "branch": "main",
+      "commit": "1e148d670cba46685ad2b4c3f2354a637a7fdbbe",
+      "skills": {
+        "simplified-technical-english": "."
+      }
+    },
+    "Hi9841/grill-with-docs-ui": {
+      "branch": "main",
+      "commit": "0f3c5d3bf279c1e48211cbf90920b52f9aed7b68",
+      "skills": {
+        "grill-with-docs-ui": "."
+      }
+    },
+    "caru-ini/stack-diagram": {
+      "branch": "main",
+      "commit": "7165b892bfabc6541da626d64e2821d6e007f971",
+      "skills": {
+        "stack-diagram": "skills/stack-diagram"
+      }
+    },
+    "cursor/plugins": {
+      "branch": "main",
+      "commit": "8b41f6814e682e6c9614ab8537724a0dc72bdc3a",
+      "skills": {
+        "benchmark-checklist": "pstack/skills/benchmark-checklist",
+        "blast-radius": "pstack/skills/blast-radius",
+        "create-verification-skill": "pstack/skills/create-verification-skill",
+        "maintain-verification-skill": "pstack/skills/maintain-verification-skill",
+        "principle-boundary-discipline": "pstack/skills/principle-boundary-discipline",
+        "principle-fix-root-causes": "pstack/skills/principle-fix-root-causes",
+        "principle-foundational-thinking": "pstack/skills/principle-foundational-thinking",
+        "principle-laziness-protocol": "pstack/skills/principle-laziness-protocol",
+        "principle-prove-it-works": "pstack/skills/principle-prove-it-works",
+        "principle-subtract-before-you-add": "pstack/skills/principle-subtract-before-you-add",
+        "principle-type-system-discipline": "pstack/skills/principle-type-system-discipline",
+        "thermo-nuclear-code-quality-review": "cursor-team-kit/skills/thermo-nuclear-code-quality-review",
+        "typescript-best-practices": "pstack/skills/typescript-best-practices",
+        "unslop": "pstack/skills/unslop"
+      }
+    },
+    "emilkowalski/skills": {
+      "branch": "main",
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "skills": {
+        "break-ui": "skills/break-ui",
+        "choreograph": "skills/choreograph",
+        "emil-design-eng": "skills/emil-design-eng",
+        "gestures": "skills/gestures",
+        "mobile-native": "skills/mobile-native",
+        "prototype": "skills/prototype"
+      }
+    },
+    "helloianneo/ian-xhs-carousel": {
+      "branch": "main",
+      "commit": "1e16387315c29225deb54f2661a42fb503eb34e7",
+      "skills": {
+        "ian-xhs-carousel": "ian-xhs-carousel"
+      }
+    },
+    "helloianneo/ian-xiaohei-scenes": {
+      "branch": "main",
+      "commit": "f14eb9020a622886ad045c84e9ca4b1aababbabc",
+      "skills": {
+        "ian-xiaohei-scenes": "ian-xiaohei-scenes"
+      }
+    },
+    "kunchenguid/axi": {
+      "branch": "main",
+      "commit": "b56d56e9d83a5acb992de184a2360de0a232c8cc",
+      "skills": {
+        "axi": ".agents/skills/axi"
+      }
+    },
+    "mattpocock/skills": {
+      "branch": "main",
+      "commit": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
+      "skills": {
+        "domain-modeling": "skills/engineering/domain-modeling",
+        "pr": "skills/engineering/pr"
+      }
+    },
+    "mickadesign/fluid-functionalism": {
+      "branch": "main",
+      "commit": "d26eb157fa690d337a4a481f628d90c402b575c8",
+      "skills": {
+        "fluid-functionalism": "skills/fluid-functionalism"
+      }
+    },
+    "rossark0/rossark-motion-skill": {
+      "branch": "main",
+      "commit": "9b20964e32f07f8ac7e2948cd175746fa4a7712f",
+      "skills": {
+        "rossark-motion-skill": "."
+      }
+    },
+    "sorrycc/skills": {
+      "branch": "master",
+      "commit": "de5ab15197014935539a1a4229f5add2625315eb",
+      "skills": {
+        "ambition": "skills/ambition",
+        "prune-complexity": "skills/prune-complexity",
+        "prune-dead": "skills/prune-dead"
+      }
+    },
+    "yetone/native-feel-skill": {
+      "branch": "master",
+      "commit": "9bd88c6378e1a80a4da165f3ee7bebb761a74945",
+      "skills": {
+        "native-feel-cross-platform-desktop": "."
+      }
+    }
+  }
+}
