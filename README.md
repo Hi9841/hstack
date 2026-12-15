@@ -1,6 +1,6 @@
 # hstack
 
-Hi's agent skills, global `AGENTS.md`, and `CLAUDE.md`. Each skill is a plain [Agent Skill](https://agentskills.io) folder: `skills/<name>/SKILL.md`.
+Hi's agent skills, global `AGENTS.md`, and client pointers. Each skill is a plain [Agent Skill](https://agentskills.io) folder: `skills/<name>/SKILL.md`.
 
 ## Install on a new machine
 
@@ -13,9 +13,11 @@ pnpm dlx github:Hi9841/hstack
 
 The installer does these steps:
 
-1. It copies `AGENTS.md` to your home folder (`%USERPROFILE%\AGENTS.md`). If an older, different `AGENTS.md` is there, it keeps a copy as `AGENTS.md.bak`. It changes the `C:/Users/hi/` links to your home folder.
-2. It copies `CLAUDE.md` to `%USERPROFILE%\.claude\CLAUDE.md`. If an older, different `CLAUDE.md` is there, it keeps a copy as `CLAUDE.md.bak`.
-3. It copies all skills and `agents/` to `%USERPROFILE%\Desktop\skills`. It overwrites files with the same name. It does not delete other files.
+1. It copies `AGENTS.md` to your home folder (`%USERPROFILE%\AGENTS.md`) as the single source of truth.
+2. It installs `@../AGENTS.md` import pointers for Claude Code (`%USERPROFILE%\.claude\CLAUDE.md`) and Gemini CLI (`%USERPROFILE%\.gemini\GEMINI.md`).
+3. It installs pointer files to `%USERPROFILE%\AGENTS.md` for Codex (`%USERPROFILE%\.codex\AGENTS.md`) and OpenCode (`%USERPROFILE%\.config\opencode\AGENTS.md`).
+4. If an older, different file is at any of those paths, the installer saves a `.bak` backup before it writes the new file.
+5. It copies all skills and `agents/` to `%USERPROFILE%\Desktop\skills`. It overwrites files with the same name. It does not delete other files.
 
 Options: `--list` shows the skills. `--dry-run` shows what the installer will copy, but copies nothing.
 
@@ -33,8 +35,8 @@ npx skills add Hi9841/hstack
 |---|---|
 | `skills/` | One folder for each skill |
 | `agents/` | Agent persona files |
-| `AGENTS.md` | Global working preferences for all repos |
-| `CLAUDE.md` | Claude Code import pointer (`@../AGENTS.md`) |
+| `AGENTS.md` | Single source of truth for global agent instructions |
+| `CLAUDE.md` | Import pointer (`@../AGENTS.md`) for Claude Code and Gemini CLI |
 | `bin/hstack.mjs` | The installer (no dependencies) |
 | `install.cmd` | Double-click wrapper for the installer |
 
