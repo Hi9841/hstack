@@ -1,6 +1,6 @@
 ---
 name: build-design-systems
-description: Trigger this if the user says 'build a design system' or asks for shared UI components, tokens, or a component gallery.
+description: Use when building or extending shared components, design tokens, themes, or a component gallery.
 ---
 
 # Build design systems

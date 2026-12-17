@@ -1,6 +1,6 @@
 ---
 name: explore-unknowns
-description: Trigger this if the user says 'explore the unknowns' or asks to map assumptions and open questions.
+description: Trigger this only if the user says 'explore the unknowns' or explicitly requests a guided exercise to map assumptions and unknowns.
 ---
 
 # Explore Unknowns

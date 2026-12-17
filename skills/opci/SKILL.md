@@ -1,6 +1,6 @@
 ---
 name: opci
-description: Trigger this if the user says 'speed up CI' or asks to reduce CI costs or check times.
+description: Trigger this only if the user says 'optimize CI' or explicitly asks to reduce CI costs or check times.
 ---
 
 # OPCI

@@ -1,6 +1,6 @@
 ---
 name: domain-modeling
-description: Trigger this if the user says 'model the domain' or asks to define project terms or record an ADR.
+description: Use when defining project terms, resolving conflicting meanings, or documenting an agreed architecture decision.
 ---
 
 # Domain Modeling

@@ -1,6 +1,6 @@
 ---
 name: emil-design-eng
-description: Apply Emil Kowalski's design guidance when the user says 'polish this interaction' or 'use Emil design engineering'.
+description: Use when refining component interactions, feedback, and transitions in a user interface.
 ---
 
 # Design Engineering

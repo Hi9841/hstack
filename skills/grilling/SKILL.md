@@ -1,6 +1,6 @@
 ---
 name: grilling
-description: Trigger this if the user says 'grill me' or asks for a design interview. Use 'grill with docs' for ADRs.
+description: Trigger this only if the user says 'grill me' or explicitly asks for a design interview without documentation.
 ---
 
 Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.

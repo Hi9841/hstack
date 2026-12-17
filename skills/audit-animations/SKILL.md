@@ -1,6 +1,6 @@
 ---
 name: audit-animations
-description: Trigger this if the user says 'audit animations' or asks to review UI motion.
+description: Trigger this only if the user says 'audit animations' or explicitly requests an audit of UI motion.
 ---
 
 # Audit Animations

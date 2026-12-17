@@ -1,6 +1,6 @@
 ---
 name: break-ui
-description: Test a layout with extreme data when the user says 'break the UI' or 'stress-test this layout'.
+description: Trigger this only if the user says 'break the UI' or explicitly asks to stress-test the layout with extreme data.
 ---
 
 # Breaking UI

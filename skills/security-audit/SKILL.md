@@ -1,6 +1,6 @@
 ---
 name: security-audit
-description: Trigger this if the user says 'review security controls' or asks for a security audit.
+description: Trigger this only if the user says 'security audit' or explicitly requests an audit of security controls.
 ---
 
 # Security Audit

@@ -92,6 +92,6 @@
     }
   },
   "defaults": {
-    "localOverrides": "Keep the local name and phrase trigger in each SKILL.md. Preserve phrase activation in agents/openai.yaml."
+    "localOverrides": "Keep the Hstack name and invocation mode in each SKILL.md. Preserve natural language activation in agents/openai.yaml."
   }
 }

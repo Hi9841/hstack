@@ -1,6 +1,6 @@
 ---
 name: principle-subtract-before-you-add
-description: Trigger this if the user says 'subtract before you add' or asks to remove obsolete code before a change.
+description: Use when refactoring or extending a system to identify obsolete code and avoid duplicate functionality.
 ---
 
 # Subtract Before You Add

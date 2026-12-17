@@ -1,6 +1,6 @@
 ---
 name: simplified-technical-english
-description: Trigger this if the user says 'use Simplified Technical English' or asks for technical documentation, manuals, or procedures.
+description: Use for technical documentation, manuals, procedures, or an explicit request for Simplified Technical English.
 ---
 
 # Simplified Technical English

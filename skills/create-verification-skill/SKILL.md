@@ -1,6 +1,6 @@
 ---
 name: create-verification-skill
-description: Trigger this if the user says 'create a verification skill' or asks for a skill that tests an app end to end.
+description: Trigger this only if the user says 'create verification skill' or explicitly asks to build a reusable skill for end-to-end verification.
 ---
 
 # Create a verification skill

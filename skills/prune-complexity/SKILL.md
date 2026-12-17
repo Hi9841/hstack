@@ -1,6 +1,6 @@
 ---
 name: prune-complexity
-description: Trigger this if the user says 'prune complexity' or asks to simplify code without behavior changes.
+description: Trigger this only if the user says 'prune complexity' or explicitly requests a dedicated pass to simplify code without changing behavior.
 ---
 
 Remove the accidental complexity in this codebase and keep only what's essential. Every module, layer, interface, helper, option and code path has to earn its place. Inline anything that adds indirection without hiding anything. Delete speculative generality: code built for a need that never came. Aim for 10x fewer lines and 10x lower cyclomatic complexity; 3x is the floor.

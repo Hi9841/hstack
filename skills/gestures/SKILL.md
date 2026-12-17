@@ -1,6 +1,6 @@
 ---
 name: gestures
-description: Trigger this if the user says 'add a gesture' or asks for drag, swipe, or touch interactions.
+description: Use when implementing or fixing drag, swipe, touch, or gesture-driven interactions.
 ---
 
 # Gesture-Driven UI

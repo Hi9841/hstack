@@ -15,8 +15,16 @@
 ## Writing
 
 - Write direct, active prose with straight quotes and no em dashes.
-- Apply the `unslop` skill to written output.
 - Apply the `simplified-technical-english` skill only to technical documentation, manuals, and procedures.
+
+## Hstack
+
+- Apply `unslop` to every response and draft.
+- Apply `principle-fix-root-causes` when debugging.
+- Apply `principle-laziness-protocol` when writing or refactoring code.
+- Apply `principle-prove-it-works` before you report completion.
+- Use context-based skills within the requested scope. Start an on-request workflow only when the user asks for it by name, phrase, or clear equivalent. A mention or example alone does not count.
+- Before reporting a performance claim, apply the checklist in `oploop/references/benchmark-checklist.md` under the installed skills folder. Run the full optimization loop only on request.
 
 ## Tools and paths
 

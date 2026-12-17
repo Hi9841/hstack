@@ -1,11 +1,15 @@
 ---
 name: oploop
-description: Run measured hill climbing for 'optimize this', 'OpLoop', or 'optimize anything'. Also use for benchmark checks and performance budgets.
+description: Trigger this only if the user says 'OpLoop' or explicitly requests an iterative optimization loop. For performance claims, use only the benchmark checklist by default.
 ---
 
 # OpLoop
 
-Keep the best verified version. Test one explanation at a time against that version. A benchmark request ends with a verdict. Change code only for an optimization request.
+For a benchmark request or a performance claim, use the [benchmark checklist](references/benchmark-checklist.md) and report the evidence. Stop there unless the user requests OpLoop or iterative optimization. A request for one improvement alone does not start a loop.
+
+## Full optimization loop
+
+Keep the best verified version. Test one explanation at a time against that version.
 
 ## Set the target
 

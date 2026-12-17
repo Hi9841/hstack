@@ -1,6 +1,6 @@
 ---
 name: grill-with-docs
-description: Trigger this if the user says 'grill with docs' or asks for an interview that records decisions in ADRs.
+description: Trigger this only if the user says 'grill with docs' or explicitly asks for a design interview that records decisions in ADRs.
 ---
 
 # Grill with docs

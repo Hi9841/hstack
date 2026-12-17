@@ -1,6 +1,6 @@
 ---
 name: principle-prove-it-works
-description: Trigger this if the user says 'prove it works' or asks for direct evidence of a result.
+description: Use before declaring work complete. Verify the result directly and state what remains untested.
 ---
 
 # Prove It Works

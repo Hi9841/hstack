@@ -1,6 +1,6 @@
 ---
 name: native-feel-cross-platform-desktop
-description: Use for 'native desktop feel' or cross-platform desktop apps with native windows and a shared WebView. Exclude websites.
+description: Use for cross-platform desktop architecture with native windows, platform integration, and a shared WebView. Exclude websites.
 ---
 
 # Native-Feel Cross-Platform Desktop

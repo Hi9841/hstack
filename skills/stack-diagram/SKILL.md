@@ -1,6 +1,6 @@
 ---
 name: stack-diagram
-description: Trigger this if the user says 'draw the architecture' or asks for a system or stack diagram.
+description: Use when a diagram will explain how services, infrastructure, or parts of a system connect.
 ---
 
 # stack-diagram

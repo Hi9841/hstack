@@ -1,6 +1,6 @@
 ---
 name: axi
-description: Trigger this if the user says 'design a CLI for agents' or asks to review an agent-facing CLI.
+description: Use when designing, implementing, or reviewing a CLI that agents will call.
 ---
 
 # Agent eXperience Interface (AXI)

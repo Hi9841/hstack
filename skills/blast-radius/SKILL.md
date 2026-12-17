@@ -1,6 +1,6 @@
 ---
 name: blast-radius
-description: Trigger this if the user says 'what could this break' or asks for the blast radius of a change.
+description: Use when assessing whether a change is safe to merge or which callers and workflows it can break.
 ---
 
 # Blast radius

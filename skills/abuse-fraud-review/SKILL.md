@@ -1,6 +1,6 @@
 ---
 name: abuse-fraud-review
-description: Review business rules when the user says 'review for fraud' or asks about abuse or unexpected costs.
+description: Trigger this only if the user says 'fraud review' or explicitly requests a business abuse or fraud review.
 ---
 
 # Abuse and fraud review

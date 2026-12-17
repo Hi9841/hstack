@@ -1,6 +1,6 @@
 ---
 name: audit-agents
-description: Trigger this if the user says 'audit AGENTS.md' or asks to simplify agent instructions.
+description: Trigger this only if the user says 'audit agents' or explicitly requests an audit of AGENTS.md.
 ---
 
 # Audit Agents

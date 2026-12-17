@@ -1,6 +1,6 @@
 ---
 name: gridlines
-description: Trigger this if the user says 'align this layout' or asks to check gridlines, margins, or padding.
+description: Use when diagnosing or fixing uneven alignment, margins, or padding in an interface.
 ---
 
 # Gridlines

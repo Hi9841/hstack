@@ -1,6 +1,6 @@
 ---
 name: unslop
-description: Use before every response or draft, including when the user says 'unslop this'.
+description: Use before every response or draft to remove filler and keep the prose direct.
 ---
 
 # Unslop

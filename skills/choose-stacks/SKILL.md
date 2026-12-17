@@ -1,6 +1,6 @@
 ---
 name: choose-stacks
-description: Trigger this if the user says 'choose a stack' or asks which language or framework fits a project.
+description: Use when choosing or comparing languages, frameworks, or stacks against project requirements.
 ---
 
 # Choose stacks

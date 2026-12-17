@@ -1,6 +1,6 @@
 ---
 name: choreograph
-description: Coordinate several animations when the user says 'choreograph this' or asks to stagger a transition.
+description: Use when several UI elements move together and their timing, order, or overlap matters.
 ---
 
 # Choreographing Motion

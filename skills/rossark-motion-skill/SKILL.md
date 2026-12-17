@@ -1,6 +1,6 @@
 ---
 name: rossark-motion-skill
-description: Trigger this if the user says 'animate this illustration' or asks for motion in a drawing, icon, or scene.
+description: Use when animating a drawing, icon, illustration, or scene.
 ---
 
 # rossark-motion-skill: bring anything to life

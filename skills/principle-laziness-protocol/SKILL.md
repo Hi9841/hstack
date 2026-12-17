@@ -1,6 +1,6 @@
 ---
 name: principle-laziness-protocol
-description: Trigger this if the user says 'smallest possible fix' or 'use the laziness protocol'.
+description: Use whenever writing or refactoring code to find the smallest change that solves the problem.
 ---
 
 # Laziness Protocol

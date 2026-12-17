@@ -1,6 +1,6 @@
 ---
 name: prepare-repositories
-description: Trigger this if the user says 'prepare this repo for agents' or asks for an agent readiness review.
+description: Trigger this only if the user says 'prepare this repo for agents' or explicitly asks for an agent readiness review.
 ---
 
 # Prepare repositories for coding agents

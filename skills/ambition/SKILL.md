@@ -1,6 +1,6 @@
 ---
 name: ambition
-description: Trigger this if the user says 'raise the ambition' or 'make this more ambitious'.
+description: Trigger this only if the user says 'raise the ambition' or explicitly asks to rewrite the task with a more ambitious goal.
 ---
 
 I want a far more ambitious version of this task, not a more detailed one. Go deeper on what I asked for, not sideways into neighboring work. Before rewriting it, work out three things:

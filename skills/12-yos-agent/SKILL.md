@@ -1,6 +1,6 @@
 ---
 name: 12-yos-agent
-description: Use the Feynman technique when the user says 'let me teach you' or 'act as a 12-year-old'.
+description: Trigger this only if the user says 'let me teach you' or explicitly asks to teach a topic to a curious student.
 ---
 
 # 12-Year-Old Student

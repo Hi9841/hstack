@@ -1,6 +1,6 @@
 ---
 name: port-this
-description: Trigger this if the user says 'port this' or asks to migrate a whole app, library, or service to another language or framework.
+description: Trigger this only if the user says 'port this' or explicitly asks for a full language or framework migration or its feasibility assessment.
 ---
 
 # Port-This

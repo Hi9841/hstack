@@ -1,6 +1,6 @@
 ---
 name: mobile-native
-description: Trigger this if the user says 'make this site feel native' or asks for native behavior in a mobile web app.
+description: Use when adapting a website for phones or fixing mobile browser behavior such as tap feedback or viewport sizing.
 ---
 
 # Feeling Native On Mobile

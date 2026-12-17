@@ -1,6 +1,6 @@
 ---
 name: thermo-nuclear-code-quality-review
-description: Trigger this if the user says 'thermonuclear review' or asks for a strict code quality review.
+description: Trigger this only if the user says 'thermonuclear review' or explicitly requests an unusually strict code quality review.
 ---
 
 # Thermo-Nuclear Code Quality Review

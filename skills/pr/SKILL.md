@@ -1,6 +1,6 @@
 ---
 name: pr
-description: Trigger this if the user says 'write the PR description' or asks for a pull request body.
+description: Use when drafting a pull request body, including when opening a pull request as part of the task.
 ---
 
 Use this template for writing the PR body:

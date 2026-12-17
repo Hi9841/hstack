@@ -1,6 +1,6 @@
 ---
 name: prototype
-description: Trigger this if the user says 'prototype this' or asks for UI variants to compare in a live preview.
+description: Trigger this only if the user says 'prototype this' or explicitly requests UI variants to compare in a live preview.
 ---
 
 # Prototyping Variants

@@ -1,6 +1,6 @@
 ---
 name: principle-fix-root-causes
-description: Trigger this if the user says 'fix the root cause' or asks to trace a bug to its origin.
+description: Use whenever debugging a failure. Trace it to the first incorrect step before choosing a fix.
 ---
 
 # Fix Root Causes

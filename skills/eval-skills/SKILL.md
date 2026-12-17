@@ -1,6 +1,6 @@
 ---
 name: eval-skills
-description: Trigger this if the user says 'test this skill' or asks to evaluate a skill against examples.
+description: Trigger this only if the user says 'evaluate this skill' or explicitly asks to run a skill evaluation against examples.
 ---
 
 # Eval Skills

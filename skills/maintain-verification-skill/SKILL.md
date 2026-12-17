@@ -1,6 +1,6 @@
 ---
 name: maintain-verification-skill
-description: Trigger this if the user says 'update the verification skill' or asks to check its coverage against the app.
+description: Trigger this only if the user says 'update verification skill' or explicitly asks to check or update a verification skill against the app.
 ---
 
 # Maintain a verification skill
