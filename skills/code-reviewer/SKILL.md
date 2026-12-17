@@ -1,6 +1,7 @@
 ---
 name: code-reviewer
-description: Review a patch, local changes, or existing code for defects. Report the trigger, location, impact, and correction for each finding.
+description: Use code-reviewer on request to check a patch, local changes, or existing code for defects without edits.
+disable-model-invocation: true
 ---
 
 # Code reviewer
