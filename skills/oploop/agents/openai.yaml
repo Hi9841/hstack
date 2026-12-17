@@ -1,4 +1,4 @@
 interface:
   display_name: "OpLoop"
-  short_description: "Run or resume measured keep-or-revert optimization loops"
-  default_prompt: "Use $oploop to run or resume a measured optimization session (reusing an existing ledger when present) with one-hypothesis iterations that keep only tested, output-verified, measured wins."
+  short_description: "Benchmark, optimize one change at a time, and guard the result"
+  default_prompt: "Use $oploop to measure the baseline, test one change at a time, and keep only verified improvements."

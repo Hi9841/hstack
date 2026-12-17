@@ -1,12 +1,6 @@
 ---
 name: abuse-fraud-review
-description: >-
-  Threat-model and review fraud, business-logic abuse, account farming, resource
-  exhaustion, and cost amplification across SMS, email, voice, AI, storage, payments,
-  rewards, referrals, trials, bookings, publishing, and other sensitive business flows.
-  Use after an abuse incident, when adding a cost-bearing or scarce operation, or
-  whenever conventional vulnerability review would miss an attacker acting through
-  valid-looking requests.
+description: Review business rules when the user says 'review for fraud' or asks about abuse or unexpected costs.
 ---
 
 # Abuse and fraud review

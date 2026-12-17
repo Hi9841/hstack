@@ -1,7 +1,6 @@
 ---
 name: prune-complexity
-description: "Cut accidental complexity 3-10x with strict types, exhaustive unions and behavior-preserving refactors. Use for /prune-complexity."
-disable-model-invocation: true
+description: Trigger this if the user says 'prune complexity' or asks to simplify code without behavior changes.
 ---
 
 Remove the accidental complexity in this codebase and keep only what's essential. Every module, layer, interface, helper, option and code path has to earn its place. Inline anything that adds indirection without hiding anything. Delete speculative generality: code built for a need that never came. Aim for 10x fewer lines and 10x lower cyclomatic complexity; 3x is the floor.

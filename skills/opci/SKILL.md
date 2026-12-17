@@ -1,6 +1,6 @@
 ---
 name: opci
-description: Optimize CI latency and cost without loss of check coverage. Use for OPCI, slow pull request checks, long runner queues, or CI performance budgets.
+description: Trigger this if the user says 'speed up CI' or asks to reduce CI costs or check times.
 ---
 
 # OPCI

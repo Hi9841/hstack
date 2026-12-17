@@ -1,6 +1,6 @@
 ---
 name: write-skills
-description: Create or revise agent skills. Use when adding a new skill file, renaming a skill, simplifying an existing skill, improving trigger descriptions, or deciding what belongs in a skill versus references, scripts, assets, or ordinary docs.
+description: Trigger this if the user says 'write a skill' or asks to create, rename, or revise a skill.
 ---
 
 # Write Skills
@@ -73,29 +73,9 @@ already holds and anchors a whole region of behavior in the fewest tokens.
 
 ## Invocation
 
-Choose how the skill is reached; each choice spends a different cost.
+For Hstack, use only `name` and `description` in the YAML header. Match the name to the folder. Put a short phrase that a person can say in the description. Use the same phrase in the README's "Say" column. Keep credits, licenses, and setup details with the skill.
 
-- **Model-invoked** (default): keep a `description` so the agent can fire it
-  on its own and other skills can reach it. Costs **context load** — the
-  description sits in the window every turn. Write rich trigger phrasing.
-- **User-invoked**: set `disable-model-invocation: true`. Only the user
-  typing its name can invoke it; zero context load, but the user must
-  remember it exists. The `description` becomes a human-facing one-liner.
-
-Pick model-invocation only when the agent or another skill must reach it
-unprompted. When user-invoked skills pile up past memory, add a **router
-skill** that names the others and when to reach for each.
-
-## Description
-
-The description does two jobs: state what the skill is, and list the
-distinct situations (**branches**) that trigger it.
-
-- Front-load the leading word — invocation work happens here.
-- One trigger per branch. Synonyms that rename one branch are duplication;
-  collapse them and keep only genuinely distinct branches.
-- Cut identity already in the body. Keep triggers plus any "when another
-  skill needs…" reach clause.
+For a distinct command, use "Trigger this if the user says 'port this'." For a broader task, add the scope in one sentence. Check that the nearest related skill has a different trigger. Keep phrase activation available in the client settings.
 
 ## Information Hierarchy
 
@@ -177,7 +157,7 @@ Use this structure unless there is a strong reason not to:
 ```markdown
 ---
 name: short-verb-phrase
-description: What this does. Use when ...
+description: Trigger this if the user says 'short verb phrase'.
 ---
 
 # Skill Title

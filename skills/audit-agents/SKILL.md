@@ -1,7 +1,6 @@
 ---
 name: audit-agents
-description: Audit or rewrite AGENTS.md so it holds only lasting principles. Run it only when the user asks for it by name; never invoke it on your own.
-disable-model-invocation: true
+description: Trigger this if the user says 'audit AGENTS.md' or asks to simplify agent instructions.
 ---
 
 # Audit Agents

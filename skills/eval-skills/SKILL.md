@@ -1,6 +1,6 @@
 ---
 name: eval-skills
-description: Eval and improve a skill against golden cases — run the target skill blind in a fresh, context-free subagent on each example input, grade the artifact against the expected outcome, and let the gaps drive the edits. Use when the user wants to test/eval/improve/harden a skill, says "this skill keeps producing X / keeps missing Y", or hands a skill plus example input→expected-output pairs. Pairs with [write-skills](../write-skills/SKILL.md) (the authoring principles every fix obeys).
+description: Trigger this if the user says 'test this skill' or asks to evaluate a skill against examples.
 ---
 
 # Eval Skills
@@ -21,7 +21,7 @@ fuzzy wish.
 - **Target skill** — must resolve to a real `SKILL.md`. If you can't find it,
   list the skills you can see and ask which one they mean.
 - **At least one golden case** — a concrete input the skill will actually
-  receive: a screenshot, a prompt, a file, a scene. "Improve write-spec"
+  receive: a screenshot, a prompt, a file, a scene. "Improve choose-stacks"
   with no input attached is not a case.
 - **The bar per case** — the outcome a good artifact achieves and the smells
   that would make it bad, *not* an exhaustive parts list. The skill's

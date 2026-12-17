@@ -1,6 +1,6 @@
 ---
 name: audit-animations
-description: Audit and fix UI motion in an app against 7 practical animation rules - press feedback, entry scale, tooltip delay, easing, transform origin, duration, and blur. Use when the user asks to audit, review, polish, or fix animations, transitions, or the feel of a UI across an app or component set.
+description: Trigger this if the user says 'audit animations' or asks to review UI motion.
 ---
 
 # Audit Animations

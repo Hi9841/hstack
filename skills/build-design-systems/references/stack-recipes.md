@@ -14,7 +14,7 @@ Check the tool's current docs before you set it up; versions change.
   `document.fonts.ready`. Compare with `toHaveScreenshot` (`maxDiffPixelRatio`, `threshold`); update with
   `--update-snapshots`.
 - One machine: run the pictures in the Playwright Docker image, so fonts and the renderer do not change.
-- Lint: an Oxlint rule (anti-slop plugin) for colour and size literals; Stylelint for CSS files.
+- Lint: use the project linter to check color and size literals.
 
 ## Rust desktop (GPUI)
 

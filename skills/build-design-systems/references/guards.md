@@ -1,7 +1,7 @@
 # Guards
 
 Pick the guards that this product needs. Each one is a test or a check step that the one check command runs.
-Prove each one: break it on purpose, see red, revert.
+Use an isolated test case to verify that each check detects a defect.
 
 ## Token drift
 
@@ -16,7 +16,7 @@ Prove each one: break it on purpose, see red, revert.
 - A test reads the component and story sources, code only (drop comments), and fails on a hex colour, an
   `rgb(`/`rgba(` call, or a named white or black. Match whole words: a call that converts a colour is not a
   literal. Test files may hold colours.
-- On a JS or TS product, write this as an Oxlint rule (anti-slop plugin) instead of a test, so the editor shows it.
+- Use the project linter for editor feedback if it supports this check.
 
 ## Ratchets
 

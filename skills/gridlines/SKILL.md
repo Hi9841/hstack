@@ -1,6 +1,6 @@
 ---
 name: gridlines
-description: "Draw vertical guide lines down an interface, find every item that misses its line, and fix paddings so sidebars, toolbars, panels, menus, dialogs and tables share a small set of edges. Covers icon columns, text lines, box lines, section headers, nested items, trailing columns, toolbar centre lines and optical corrections. Use when asked to align, fix padding or margins, do the gridline or margin exercise, polish spacing across pages, or when a layout 'looks off' and the cause is edges. Triggers on: gridlines, guide lines, margin exercise, alignment pass, optical alignment, edges don't line up, padding is off, sidebar alignment, toolbar alignment, icon column, Karri, Linear sidebar."
+description: Trigger this if the user says 'align this layout' or asks to check gridlines, margins, or padding.
 ---
 
 # Gridlines

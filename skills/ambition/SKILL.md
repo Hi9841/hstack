@@ -1,7 +1,6 @@
 ---
 name: ambition
-description: "Make a task far more ambitious, then rewrite the prompt. Use for /ambition."
-disable-model-invocation: true
+description: Trigger this if the user says 'raise the ambition' or 'make this more ambitious'.
 ---
 
 I want a far more ambitious version of this task, not a more detailed one. Go deeper on what I asked for, not sideways into neighboring work. Before rewriting it, work out three things:

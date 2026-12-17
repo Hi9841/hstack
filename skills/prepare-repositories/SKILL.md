@@ -1,6 +1,6 @@
 ---
 name: prepare-repositories
-description: Prepare a repository for coding agents. Use when asked to audit agent readiness, onboard agents to a repository, or prevent repeated agent mistakes by aligning code, repository instructions, and automated checks.
+description: Trigger this if the user says 'prepare this repo for agents' or asks for an agent readiness review.
 ---
 
 # Prepare repositories for coding agents
