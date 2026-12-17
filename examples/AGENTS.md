@@ -24,4 +24,3 @@
 - For Python, use `uv`.
 - For shell search in large codebases, `tgrep` is installed if built-in search is slow.
 - For mobile and Mac tests, use `revyl` unless session device rules override it.
-- Master skills live in `~/Desktop/skills` and mirror to `~/.agents/skills`.
