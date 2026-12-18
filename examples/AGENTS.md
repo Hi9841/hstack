@@ -30,5 +30,6 @@
 
 - For JavaScript and TypeScript, use `pnpm` when `pnpm-lock.yaml` exists, otherwise use `bun`. Do not use `npm` or `yarn`.
 - For Python, use `uv`.
+- For Rust, use [Forge](https://github.com/0xtlt/forge) for builds (`forge build`), code generation, and shared build caching.
 - For shell search in large codebases, `tgrep` is installed if built-in search is slow.
 - For mobile and Mac tests, use `revyl` unless session device rules override it.
