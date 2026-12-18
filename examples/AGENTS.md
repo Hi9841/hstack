@@ -2,13 +2,13 @@
 
 ## Completion criteria
 
-- Verify the finished work once with the relevant checks or tests for your change.
+- Use the smallest check that answers the current question. Run all required checks once when implementation is complete, or earlier if the next step depends on it.
 - Keep the final report short. List the changes made, the checks you ran, and any failures or unverified parts.
 - Do not claim that a check passed unless you ran it.
 
 ## Boundaries
 
-- Ask before destructive or irreversible actions, public contract changes, unrelated module edits, or commands with external side effects.
+- Ask before destructive or irreversible actions, public contract changes, unrelated module edits, or commands with external side effects unless the user already authorized that action.
 - Do not add agent co-authors to commits. Remove them if present.
 - Do not edit `CHANGELOG.md` or auto-generated files unless the user asks for that edit.
 
