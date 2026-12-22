@@ -1,0 +1,29 @@
+# Keep a documented list equal to the code. Change `files` and the patterns.
+# Pair it with static-env-js, so no name can hide from this rule.
+message: Keep docs/env.md in step with the code.
+compare:
+  the code:
+    language: js
+    ignores: ["**/*.test.ts"]
+    name: NAME
+    rule:
+      any:
+        - pattern: process.env.$NAME
+        - pattern: process.env[$NAME]
+          has: { kind: string, field: index }
+        - kind: shorthand_property_identifier_pattern
+          inside: { kind: variable_declarator, stopBy: end, has: { field: value, pattern: process.env } }
+        - kind: property_identifier
+          inside:
+            kind: pair_pattern
+            inside: { kind: variable_declarator, stopBy: end, has: { field: value, pattern: process.env } }
+    examples:
+      process.env.A ?? process.env["B"]: [A, B]
+      'const { A, B: b, C = "x" } = process.env': [A, B, C]
+      "// process.env.A": []
+      "process.env[key]": []
+  docs/env.md:
+    text: '^\| *`(\w+)` *\|'
+    files: docs/env.md
+    examples:
+      "| `PORT` | HTTP port |": [PORT]

@@ -1,0 +1,24 @@
+# Ban a global and point to its wrapper. Change `fetch`, the wrapper, and `ignores`.
+language: js
+ignores: ["src/http.ts"]
+message: Use `request` from src/http.ts. It sets the timeout and the auth header.
+rule:
+  any:
+    - kind: identifier
+      regex: ^fetch$
+    - kind: shorthand_property_identifier_pattern # const { fetch } = globalThis
+      regex: ^fetch$
+      inside: { kind: variable_declarator, stopBy: end, has: { field: value, regex: ^(globalThis|window|self|Bun)$ } }
+    - pattern: globalThis.fetch
+    - pattern: window.fetch
+    - pattern: self.fetch
+    - pattern: Bun.fetch
+bad:
+  - fetch("/cart")
+  - window.fetch("/cart")
+  - const get = fetch
+  - const { fetch } = globalThis
+good:
+  - request("/cart")
+  - api.fetch("/cart")
+  - "// fetch(url) goes through request"

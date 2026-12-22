@@ -1,0 +1,17 @@
+# A bare `noqa` hides every rule on the line. This one still sees it.
+language: python
+message: "Name the rule and add the reason, as in `# noqa: E501 long URL`."
+rule:
+  kind: comment
+  regex: noqa|type:\s*ignore
+  not:
+    any:
+      - regex: 'noqa:\s*[A-Z]+[0-9]+\s+\w'
+      - regex: 'type:\s*ignore\[[\w,\s-]+\]\s+\w'
+bad:
+  - "x = 1  # noqa"
+  - "x = 1  # noqa: E501"
+  - "x = 1  # type: ignore"
+good:
+  - "x = 1  # noqa: E501 long URL"
+  - "x = 1  # type: ignore[assignment] wrong stub"

@@ -1,0 +1,13 @@
+# `#[allow]` switches a Clippy rule off without a trace. This one still sees it.
+language: rust
+message: Fix the warning, or use `#[expect(lint, reason = "...")]`.
+rule:
+  any: [{ kind: attribute_item }, { kind: inner_attribute_item }]
+  regex: '\b(allow|expect)\('
+  not: { regex: 'reason\s*=\s*"\w' }
+bad:
+  - "#[allow(dead_code)] fn f() {}"
+  - "#![allow(clippy::all)]"
+good:
+  - '#[expect(dead_code, reason = "used by the C header")] fn f() {}'
+  - "#[derive(Clone)] struct A;"

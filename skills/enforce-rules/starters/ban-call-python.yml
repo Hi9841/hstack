@@ -1,0 +1,15 @@
+# Ban a function and its imports. Change the function, the wrapper, and `ignores`.
+language: python
+ignores: ["tools/run.py"]
+message: Use `run` from tools/run.py. It sets a timeout.
+rule:
+  any:
+    - pattern: subprocess.run
+    - kind: import_from_statement
+      has: { field: module_name, regex: ^subprocess$ }
+bad:
+  - subprocess.run(["ls"])
+  - from subprocess import run
+good:
+  - run(["ls"])
+  - "# subprocess.run is banned"

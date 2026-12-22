@@ -25,7 +25,7 @@ OpLoop's [benchmark checklist](skills/oploop/references/benchmark-checklist.md) 
 | --- | --- | --- | --- |
 | [`axi`](skills/axi/SKILL.md) | Auto | "design a CLI for agents" | Defines commands, output formats, and errors for agent use. |
 | [`port-this`](skills/port-this/SKILL.md) | On request | "port this" | Migrates an app, service, or library and verifies behavior against the original. |
-| [`enforce-rules`](skills/enforce-rules/SKILL.md) | Auto | "make this fail lint" | Turns a convention or repeated mistake into a check that fails. |
+| [`enforce-rules`](skills/enforce-rules/SKILL.md) | Auto | "make this fail" | Adds a linter to the repo and turns a convention or repeated mistake into a rule that fails. |
 | [`blast-radius`](skills/blast-radius/SKILL.md) | Auto | "what could this break" | Checks which callers a change can break. |
 | [`prune`](skills/prune/SKILL.md) | On request | "prune this" | Removes dead code, then simplifies what is left without changing behavior. |
 | [`pr`](skills/pr/SKILL.md) | Auto | "write the PR description" | Explains the change, the evidence, and the merge risks for a reviewer in a hurry. |
@@ -87,7 +87,7 @@ For one skill, replace `skills/*` with its folder, such as `skills/pr`. Some ski
 
 ## Requirements
 
-OpLoop uses uv for its benchmark tools. Port-This uses uv and Bun for its dependency mappers. The PNG export in `stack-diagram` needs Playwright and Chromium.
+OpLoop uses uv for its benchmark tools. Port-This uses uv and Bun for its dependency mappers. Enforce-Rules uses uv for its linter. The PNG export in `stack-diagram` needs Playwright and Chromium.
 
 ## Customize
 

@@ -1,33 +1,74 @@
 ---
 name: enforce-rules
-description: Use when a convention or repeated mistake should fail a command instead of relying on instructions, including writing custom lint rules.
+description: Use when the user wants a mistake or convention to fail automatically instead of being caught in review, such as "make this fail", "stop people using X", or "keep these in sync". Includes a linter for custom rules.
 ---
 
 # Enforce rules
 
-Turn a rule people have to remember into a check that fails. The rule is enforced when breaking it exits nonzero in a command that already runs.
+Turn a rule people have to remember into a check that gives the same answer every time. This skill ships the linter. A rule is a short YAML file, so do not write a new checker for each one.
 
-## Workflow
+If the user asks what to enforce, look for evidence first: corrections repeated in reviews and past sessions, fixes that keep coming back, and "never" and "always" lines in `AGENTS.md`.
 
-1. **State the rule.** Write what is wrong, which files it covers, and what to do instead. If the user asks what to enforce, look for evidence: corrections repeated in past sessions or reviews, fix commits that undo the same mistake, and "never" or "always" lines in `AGENTS.md`. Rank by how often each one happens and what it costs.
+## Pick the place
 
-2. **Pick the strongest place that fits.** Stop at the first that works:
-   1. **The API or type.** Change it so the wrong code cannot be written or does not compile.
-   2. **A rule the linter already ships.** Search its rule list before you write one.
-   3. **A custom lint rule**, when the mistake is visible in the syntax of one file. Use the linter the repo already runs. See [linters](references/linters.md).
-   4. **A repo script**, when the rule compares files, such as docs against exports. Print the file and the fix, and exit 1.
-   5. **An agent hook or permission rule**, when the rule is about an action, such as a command to block. It covers only that agent.
+Use the first that works:
 
-   If none fits, the rule is taste or judgment. Say so and leave it as prose. A lint rule that guesses gets disabled.
+1. **The API or type**, so the wrong code cannot be written.
+2. **A rule the repo's linter already ships.** See [built-in rules](references/built-in-rules.md).
+3. **The linter in this skill**, for anything one file's syntax shows, and for two lists that must match, such as docs and code.
+4. **The action itself**, when the rule is about running something. Make the script refuse, and add an agent permission rule, which covers only that agent.
 
-3. **Write it.** Use error severity, because warnings exit 0. Make the message name the replacement: it is the only instruction the next agent reads. Limit it by path or file name, such as `*.hot.ts`, so the name tells the reader which rules apply.
+If none fits, the rule is taste. Say so and leave it as prose.
 
-4. **Watch it fail.** Add one bad case and one good case as a rule test where the linter supports it. Then break the rule in a real file in scope, run the repo's own command, see it fail, and undo the change. A mistyped path or glob often passes in silence, so a clean run proves nothing.
+## Add the linter
 
-5. **Clear the existing violations.** Fix them if the change is small and safe. Otherwise report the count and ask whether to fix them now or limit the rule to new paths. Do not lower the severity.
+It needs `uv`, and it works for JavaScript, TypeScript, Rust, Python, Go, C, C++, C#, Java, Kotlin, Swift, Bash, and CSS.
 
-6. **Connect it.** Run it from the lint command the repo already uses, and confirm CI runs that command. Require a written reason for each suppression where the linter supports that.
+```sh
+uv run <skill>/scripts/enforce.py init <repo> [starter ...]
+```
 
-7. **Delete the prose.** Remove the instruction that the check replaces.
+This copies the linter to `tools/enforce/` with the starters you name. Start from the closest one and edit it:
 
-Report the rule, where it runs, the failing output from step 4, the violations found, and the prose removed.
+| Starter | Enforces |
+| --- | --- |
+| `ban-global-js`, `ban-call-python` | Use our wrapper, not the original |
+| `use-clock-js` | Read a built-in through one module, aliases included |
+| `field-type-rust` | Struct fields use a wrapper type |
+| `env-docs-js` with `static-env-js` | A documented list equals what the code uses |
+| `explain-suppression-js`, `-rust`, `-python` | Other linters cannot be switched off without a reason |
+
+A rule looks like this. [Writing rules](references/writing-rules.md) covers matchers and comparisons.
+
+```yaml
+# tools/enforce/rules/use-request.yml
+language: js # every JS and TS extension
+ignores: ["src/http.ts"]
+message: Use `request` from src/http.ts. It adds the auth header.
+rule:
+  kind: identifier
+  regex: ^fetch$
+bad:
+  - fetch("/cart")
+  - const get = fetch
+good:
+  - api.fetch("/cart")
+```
+
+The linter runs the examples before the rule. It exits 2 if an example gives the wrong answer or a path matches no file, and 1 if the code breaks a rule.
+
+## Make it hold
+
+- **Message.** Name the replacement and the reason. It is all the next agent reads.
+- **Bad examples.** Include the other ways someone would write the same thing without meaning to cheat, such as an alias or `window.fetch`. Stop there, and report what still gets through.
+- **Good examples.** Include look-alikes that must pass.
+- **Existing violations.** Fix them when the change is safe, and think about each one: a timer and a timestamp may need different replacements. If there are too many, report the count and ask.
+- **Exceptions.** `// enforce-ignore RULE: reason` allows one line. Without a reason, or when it is not needed, it fails.
+- **Other linters.** If you used a built-in rule, add the suppression starter for that language, because a disable comment is the first thing an agent tries.
+- **Run it everywhere.** Add `uv run tools/enforce/enforce.py` to the command the repo already uses for checks. Confirm CI runs that command and has `uv`, for example from `astral-sh/setup-uv`. Break the rule in a real file once and watch that command fail.
+
+## Remove the prose
+
+Delete the instruction the check replaces. Keep the line if the check covers only some of the people or agents it is meant for.
+
+Report the rule, the command that runs it, the failing output, what you changed to comply, and what can still get through.

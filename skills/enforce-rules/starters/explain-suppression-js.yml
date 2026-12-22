@@ -1,0 +1,18 @@
+# Other linters switch off with a comment. This one still sees it.
+language: js
+message: Name the rule and add the reason after `--`, as in `oxlint-disable-next-line no-console -- prints the report`.
+rule:
+  kind: comment
+  regex: (oxlint|eslint)-disable|@ts-(ignore|nocheck|expect-error)
+  not:
+    any:
+      - regex: '(oxlint|eslint)-disable(-next-line|-line)?\s+[\w@/-][^\n]*\s--\s+\w'
+      - regex: '@ts-(ignore|nocheck|expect-error)\W+\w'
+bad:
+  - "// oxlint-disable-next-line"
+  - "/* eslint-disable */"
+  - "// oxlint-disable-next-line no-console"
+  - "// @ts-ignore"
+good:
+  - "// oxlint-disable-next-line no-console -- prints the report"
+  - "// @ts-expect-error the types are wrong upstream"

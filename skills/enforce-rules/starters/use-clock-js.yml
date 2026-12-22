@@ -1,0 +1,31 @@
+# Read the time through one module. Change the module and `ignores`.
+language: js
+ignores: ["src/clock.ts"]
+message: Use clock.now() from src/clock.ts, or new Date(clock.now()). Tests freeze the clock.
+rule:
+  any:
+    - pattern: globalThis.Date
+    - pattern: window.Date
+    - kind: identifier # any use of Date, so an alias is caught too
+      regex: ^Date$
+      not:
+        any:
+          - inside: { kind: new_expression, has: { field: arguments, regex: '^\(\s*[^)\s]' } }
+          - inside: { pattern: Date.UTC }
+          - inside: { pattern: Date.parse }
+          - inside: { pattern: $VALUE instanceof Date }
+bad:
+  - Date.now()
+  - new Date()
+  - new Date
+  - new Date(Date.now())
+  - "[1].map(Date.now)"
+  - const { now } = Date
+  - const D = Date
+  - window.Date.now()
+good:
+  - new Date(iso)
+  - new Date(clock.now())
+  - Date.UTC(2030, 0, 1)
+  - value instanceof Date
+  - "let due: Date"

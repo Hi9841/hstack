@@ -1,0 +1,27 @@
+# Read each variable by name, so env-docs-js can see it.
+language: js
+message: Read the variable as process.env.NAME, so docs/env.md can be checked.
+rule:
+  any:
+    - pattern: process.env
+      not:
+        any:
+          - inside: { pattern: process.env.$NAME }
+          - inside: { kind: subscript_expression, has: { kind: string, field: index } }
+          - inside: { kind: variable_declarator, has: { field: name, kind: object_pattern, not: { has: { kind: rest_pattern } } } }
+    - kind: import_specifier
+      regex: ^env\b
+      inside: { kind: import_statement, stopBy: end, has: { field: source, regex: '\b(node:)?process\b' } }
+    - kind: shorthand_property_identifier_pattern
+      regex: ^env$
+      inside: { kind: variable_declarator, stopBy: end, has: { field: value, regex: ^process$ } }
+bad:
+  - process.env[key]
+  - const all = process.env
+  - const { A, ...rest } = process.env
+  - import { env } from "node:process"
+  - const { env } = process
+good:
+  - process.env.PORT
+  - process.env["PORT"]
+  - const { PORT } = process.env

@@ -1,0 +1,20 @@
+# Require a wrapper type for struct fields. Change the types and `files`.
+language: rust
+files: ["src/layers/**"]
+message: Store model weights as `Store::weights(vec)`. A plain buffer doubles memory in a cached load. Name a buffer that changes on every call `scratch`.
+rule:
+  any:
+    - kind: field_declaration
+      has: { field: type, regex: '\b(Vec|Box)<\[?(f16|f32|i8|u8)\b' }
+      not: { has: { field: name, regex: (^|_)scratch(_|$) } }
+    - kind: type_item # an alias would hide the buffer
+      has: { field: type, regex: '\b(Vec|Box)<\[?(f16|f32|i8|u8)\b' }
+bad:
+  - "struct Conv { kernel: Vec<f32> }"
+  - "struct Conv { bias: Option<Vec<f32>> }"
+  - "struct Conv { bias: Box<[f32]> }"
+  - "type Buffer = Vec<f32>;"
+good:
+  - "struct Conv { kernel: Store }"
+  - "struct Conv { shape: Vec<usize>, row_scratch: Vec<f32> }"
+  - "fn run(input: Vec<f32>) -> Vec<f32> { input }"
