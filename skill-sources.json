@@ -4,7 +4,8 @@
     "blast-radius": "Omit the referrals to how, why, and arena, which are not installed in hstack.",
     "prune": "Merged from prune-complexity and prune-dead, then rewritten without size targets.",
     "pr": "Rewritten around a plain summary. Follows the repo template first.",
-    "review-animations": "Remove disable-model-invocation, so a plain request starts it."
+    "review-animations": "Remove disable-model-invocation, so a plain request starts it.",
+    "pick-ui-library": "Remove disable-model-invocation, so a plain request starts it."
   },
   "sources": {
     "caru-ini/stack-diagram": {

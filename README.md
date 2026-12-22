@@ -6,7 +6,6 @@ My skills and workflows for Claude Code and Codex. [Install them](#install) or o
 
 - **Auto** skills apply when the task fits. The phrases below are examples.
 - **On request** workflows start when you ask for them. Say the phrase, describe the same task, or use a command like `/port-this` in Claude Code or `$port-this` in Codex.
-- **Command only** skills start only with their command. Another skill can still read them.
 
 OpLoop's [benchmark checklist](skills/oploop/references/benchmark-checklist.md) applies to performance claims. The full optimization loop runs on request.
 
@@ -36,7 +35,7 @@ OpLoop's [benchmark checklist](skills/oploop/references/benchmark-checklist.md) 
 | Skill | Mode | Example or scope | What it does |
 | --- | --- | --- | --- |
 | [`prototype`](skills/prototype/SKILL.md) | On request | "prototype this" | Builds variants you can compare in a live preview. |
-| [`pick-ui-library`](skills/pick-ui-library/SKILL.md) | Command only | `/pick-ui-library` | Picks a UI library for the task from a curated list. |
+| [`pick-ui-library`](skills/pick-ui-library/SKILL.md) | Auto | "which library should I use for this" | Picks a UI library for the task from a curated list. |
 | [`emil-design-eng`](skills/emil-design-eng/SKILL.md) | Auto | "polish this interaction" | Refines press states, hover effects, and transitions. |
 | [`animate`](skills/animate/SKILL.md) | Auto | "animate this" | Builds one animation, or decides that none is needed. |
 | [`choreograph`](skills/choreograph/SKILL.md) | Auto | "choreograph this" | Sets the order and overlap of related animations. |
