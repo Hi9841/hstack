@@ -4,7 +4,6 @@ My skills and workflows for Claude Code and Codex. [Install them](#install) or o
 
 ## Skills
 
-- **Default** rules apply every time the listed situation comes up. Add the [Hstack rules](examples/AGENTS.md#hstack) to your global instructions.
 - **Auto** skills apply when the task fits. The phrases below are examples.
 - **On request** workflows start when you ask for them. Say the phrase, describe the same task, or use a command like `/port-this` in Claude Code or `$port-this` in Codex.
 
@@ -29,7 +28,6 @@ OpLoop's [benchmark checklist](skills/oploop/references/benchmark-checklist.md) 
 | [`axi`](skills/axi/SKILL.md) | Auto | "design a CLI for agents" | Defines commands, output formats, and errors for agent use. |
 | [`port-this`](skills/port-this/SKILL.md) | On request | "port this" | Migrates an app, service, or library and verifies behavior against the original. |
 | [`blast-radius`](skills/blast-radius/SKILL.md) | Auto | "what could this break" | Checks which callers a change can break. |
-| [`thermo-nuclear-code-quality-review`](skills/thermo-nuclear-code-quality-review/SKILL.md) | On request | "thermonuclear review" | Flags tangled conditions, large files, and weak abstractions. |
 | [`prune-complexity`](skills/prune-complexity/SKILL.md) | On request | "prune complexity" | Simplifies code and preserves its behavior. |
 | [`prune-dead`](skills/prune-dead/SKILL.md) | On request | "prune dead code" | Traces entry points and removes unreachable code. |
 | [`security-audit`](skills/security-audit/SKILL.md) | On request | "security audit" | Reviews the safeguards in a codebase or service. |
@@ -64,27 +62,15 @@ OpLoop's [benchmark checklist](skills/oploop/references/benchmark-checklist.md) 
 | Skill | Mode | Example or scope | What it does |
 | --- | --- | --- | --- |
 | [`prepare-repositories`](skills/prepare-repositories/SKILL.md) | On request | "prepare this repo for agents" | Checks project instructions, tools, and automated checks. |
-| [`audit-agents`](skills/audit-agents/SKILL.md) | On request | "audit agents" | Removes temporary details from AGENTS.md. |
 | [`write-skills`](skills/write-skills/SKILL.md) | Auto | "write a skill" | Defines when a skill runs and what it does. |
 | [`eval-skills`](skills/eval-skills/SKILL.md) | On request | "evaluate this skill" | Compares fresh agent results with expected results. |
-| [`create-verification-skill`](skills/create-verification-skill/SKILL.md) | On request | "create verification skill" | Creates a skill that exercises an app like a user. |
-| [`maintain-verification-skill`](skills/maintain-verification-skill/SKILL.md) | On request | "update verification skill" | Checks the verification steps against the current app. |
-
-### Apply engineering principles
-
-| Skill | Mode | Example or scope | What it does |
-| --- | --- | --- | --- |
-| [`principle-fix-root-causes`](skills/principle-fix-root-causes/SKILL.md) | Default | Debugging | Traces a symptom to the first incorrect step. |
-| [`principle-laziness-protocol`](skills/principle-laziness-protocol/SKILL.md) | Default | Code changes | Finds the smallest change that solves the problem. |
-| [`principle-subtract-before-you-add`](skills/principle-subtract-before-you-add/SKILL.md) | Auto | "subtract before you add" | Removes obsolete code before a new change. |
-| [`principle-prove-it-works`](skills/principle-prove-it-works/SKILL.md) | Default | Before completion | Verifies the result in the actual app or output. |
 
 ### Write and teach
 
 | Skill | Mode | Example or scope | What it does |
 | --- | --- | --- | --- |
 | [`12-yos-agent`](skills/12-yos-agent/SKILL.md) | On request | "let me teach you" | Asks questions like a curious student and reports gaps. |
-| [`unslop`](skills/unslop/SKILL.md) | Default | All prose | Cuts filler and replaces vague claims with specifics. |
+| [`unslop`](skills/unslop/SKILL.md) | Auto | "clean up this draft" | Cuts filler and replaces vague claims with specifics. |
 | [`simplified-technical-english`](skills/simplified-technical-english/SKILL.md) | Auto | "use Simplified Technical English" | Applies controlled vocabulary and sentence rules. |
 
 ## Install

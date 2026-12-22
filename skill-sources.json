@@ -2,8 +2,9 @@
   "localOverrides": {
     "gestures": "Omit the referral to pick-ui-library, which is not installed in hstack.",
     "prototype": "Omit the referral to pick-ui-library, which is not installed in hstack.",
-    "unslop": "Keep the always-active writing trigger.",
-    "grill-with-docs": "Load the interview and domain rules by relative path. Record confirmed decisions during the interview."
+    "unslop": "Limit the trigger to prose for other people.",
+    "grill-with-docs": "Load the interview and domain rules by relative path. Record confirmed decisions during the interview.",
+    "blast-radius": "Omit the referrals to how, why, and arena, which are not installed in hstack."
   },
   "sources": {
     "0xpili/simplified-technical-english": {
@@ -25,13 +26,6 @@
       "commit": "8b41f6814e682e6c9614ab8537724a0dc72bdc3a",
       "skills": {
         "blast-radius": "pstack/skills/blast-radius",
-        "create-verification-skill": "pstack/skills/create-verification-skill",
-        "maintain-verification-skill": "pstack/skills/maintain-verification-skill",
-        "principle-fix-root-causes": "pstack/skills/principle-fix-root-causes",
-        "principle-laziness-protocol": "pstack/skills/principle-laziness-protocol",
-        "principle-prove-it-works": "pstack/skills/principle-prove-it-works",
-        "principle-subtract-before-you-add": "pstack/skills/principle-subtract-before-you-add",
-        "thermo-nuclear-code-quality-review": "cursor-team-kit/skills/thermo-nuclear-code-quality-review",
         "unslop": "pstack/skills/unslop"
       },
       "references": {

@@ -1,6 +1,6 @@
 ---
 name: unslop
-description: Use before every response or draft to remove filler and keep the prose direct.
+description: Use when writing or editing prose for other people, such as docs, pull requests, and posts.
 ---
 
 # Unslop

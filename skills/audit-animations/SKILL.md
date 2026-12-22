@@ -27,7 +27,7 @@ Find each UI motion violation in the app, fix it, and prove the fix in the runni
    - Each user action gives immediate feedback. A form submit shows a loading state. A copy action shows a success state.
 
 2. Do not animate from `scale(0)`.
-   - Entry animations start at scale 0.9 or higher, with `opacity: 0`. Use 0.93 as the default.
+   - Entry animations start at scale 0.9 or higher, with `opacity: 0`. Use 0.95 as the default.
 
 3. Do not delay subsequent tooltips.
    - The first tooltip in a group has a delay.

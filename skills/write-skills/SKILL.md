@@ -75,7 +75,6 @@ already holds and anchors a whole region of behavior in the fewest tokens.
 
 For Hstack, use only `name` and `description` in the YAML header. Match the name to the folder. Keep credits and setup details with the skill.
 
-- **Default.** State when the rule always applies. Keep the global instructions in sync.
 - **Auto.** Start with "Use when" and describe the task. Give a natural example in the README.
 - **On request.** Start with "Trigger this only if the user says 'port this' or explicitly asks for a full migration." Replace the phrase and scope for the new skill. A passing mention does not count as a request.
 

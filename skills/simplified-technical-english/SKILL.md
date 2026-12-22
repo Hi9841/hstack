@@ -1,6 +1,6 @@
 ---
 name: simplified-technical-english
-description: Use for technical documentation, manuals, procedures, or an explicit request for Simplified Technical English.
+description: Use for manuals and step-by-step procedures, or when the user asks for Simplified Technical English.
 ---
 
 # Simplified Technical English
@@ -10,19 +10,20 @@ STE is a controlled language for technical documentation.
 The specification ASD-STE100 gives 53 writing rules and a dictionary of approved words.
 Text in STE is clear to readers who do not know much English.
 
-Obey the rules in this file for all the technical text that you write.
+Obey the rules in this file for the text in the scope below.
 The rules in this file are the most important rules.
 The full set of rules is in `references/writing-rules.md`.
 The approved words are in `references/word-list.md`.
 
 ## Scope
 
-Apply STE to technical output: documentation, procedures, manuals, instructions, reports, error messages, and answers about technical subjects.
+Apply STE to manuals and procedures, and to other text when the user asks for STE.
 
 Do not apply STE to:
 
 - Marketing text or brand text
 - Poems, stories, or conversation
+- Replies to the user, progress updates, and reports
 - Code blocks, identifiers, commands, file paths, and quoted error messages
 - Quoted text and official names of products, parts, and documents.
 
