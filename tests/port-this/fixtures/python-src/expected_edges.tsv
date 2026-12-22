@@ -1,0 +1,3 @@
+from	to
+src/pkg/a.py	src/flat/d.py
+src/pkg/a.py	src/pkg/b.py

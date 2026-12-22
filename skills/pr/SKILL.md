@@ -1,166 +1,64 @@
 ---
 name: pr
-description: Use when drafting a pull request body, including when opening a pull request as part of the task.
+description: Use when writing or updating a pull request title or description, including when opening a pull request as part of the task.
 ---
 
-Use this template for writing the PR body:
+# Pull request
+
+Write for a reviewer who has not seen this work and has two minutes. They should learn what changes, why, how you know it works, and what could go wrong, in that order.
+
+## Before you write
+
+- **Follow the repo first.** Read its pull request template, contributing guide, and a few recently merged pull requests. Its template, title style, and required steps replace the format below. If merging needs something only the user can do, such as signing an agreement, tell the user.
+- **Read the whole diff against the base branch**, not just your last commit.
+- **Check the scope.** If parts could be reviewed, merged, or reverted alone, recommend a split before you open it. A bug fix, a refactor, and a speedup are usually three pull requests, above all in someone else's repo.
+
+## Title
+
+Say what changes for the person using it, plus the headline number if there is one: "Queue CPU calls to cut p99 under load". Name the change, not the activity.
+
+## Description
 
 ```markdown
 ## Summary
 
-<diagram, diff-sketch, or tree>
+<One to three plain sentences: the problem, and what happens now instead.>
+
+<A small visual, only if it is quicker to read than prose.>
 
 ## Evidence
 
-- **Before:** <screenshot/output/failing test run>
-  **After:** <screenshot/output/passing test run>
+<Before and after.>
 
-## Merge Danger
+## Merge danger
 
-**Door:** <one-way or two-way>
-
-<optional: description>
-
-**Blast Radius:** <one-word description>
-
-<optional: potential ramifications of merge>
+<Can it be undone, what else it touches, and what is untested.>
 ```
 
-## Sections
-
-Skip all preambles and keep prose brief. Use the user's domain language from `GLOSSARY.md`.
-
-### Summary
-
-Pick the smallest view that makes the key point clear.
-
-- Show logic or an algorithm as pseudocode:
-
-```text
-on(save)
-  if content is unchanged
-    return cached result
-  write new content
-  return fresh result
-```
-
-- Show runtime control flow as a call tree:
-
-```text
-submitForm
-  createSession
-    persistPrompt
-    launchAgent
-  navigateToSession
-```
-
-- Show UI structure as a component tree, including state and module boundaries that matter:
-
-```text
-<SessionPage> (apps/example/src/routes/session.tsx)
-  useSessionEvents()
-  <SessionToolbar>
-    <RunSkillButton> (packages/ui)
-```
-
-- Show file responsibility or a broad refactor as a shallow file tree:
-
-```text
-src/
-├── commands/       # parses user actions
-├── sessions/       # owns session state
-└── transport/      # sends API requests
-```
-
-- Show component interaction, control flow, or data flow with Mermaid:
-
-```mermaid
-sequenceDiagram
-    participant User
-    participant UI
-    participant Daemon
-    User->>UI: choose command
-    UI->>Daemon: send expanded prompt
-    Daemon-->>UI: stream result
-```
-
-- Use `diff` when the point is what changes and the surrounding shape already exists. Match the diff shape to the topic.
-
-For a component change:
+**Summary.** Start with the sentences, always. Someone who does not know the code should follow them. After that, a visual can carry the shape of the change: a short diff of the behavior, a call tree, a component tree, or a Mermaid flow. Use one, keep it under about 15 lines, and show only what the reviewer needs. Skip lists of files and commits, since GitHub shows both.
 
 ```diff
- <SessionPage>
-   useSessionEvents()
-   <SessionToolbar>
-+    <RunSkillButton />
-   <SessionTimeline>
-+    <SkillResultCard />
+ transcribe on the CPU
+-  each parallel step waits for the team lock
++  wait for a turn, first come first served
++  run, and let waiting calls in at safe points
+   return the same response
 ```
 
-For a file-layout change:
+**Evidence.** Pick what proves this change:
 
-```diff
- src/
- ├── commands/
-+│   └── show-me.ts       # expands the slash command
- ├── sessions/
--└── transport.ts
-+└── transport/
-+    ├── client.ts
-+    └── stream.ts
-```
+- Something visible: screenshots or a recording, before and after.
+- A bug: how it failed, and the test that failed before and passes now.
+- Speed: a small table with the workload, machine, run count, and both numbers. Include anything that got slower.
 
-For a call-tree or call-stack change:
+Give the two or three results that matter and link the rest. "All tests pass" is the CI badge's job.
 
-```diff
- submitForm
-   createSession
-     persistPrompt
-+    expandSkillMention
-     launchAgent
--  navigateToSession
-+  navigateToSession
-+    subscribeToEvents
-```
+**Merge danger.** Say whether a revert undoes it. Data migrations, deleted data, published formats, and public API changes are not undone by a revert, so say what happens to them. Then name who or what could break, and what you did not test. If it is low risk, one sentence is enough.
 
-For a state or control-flow change:
+## Length
 
-```diff
- on(save)
--  write content
-+  if content is unchanged
-+    return cached result
-+  write new content
-+  invalidate cache
-```
+Match the size of the decision, not the size of the diff. A small fix needs a few lines and no headings. If the description is getting long, the pull request may be too big.
 
-- Show the whole block when most of it is new, when omitted context would hide ownership or order, or when the user needs a copyable target shape:
+When the branch changes, update the description to match what it does now. Do not append a history.
 
-```ts
-function expandSkill(command: string): string {
-  const skillName = command.slice(1);
-  return `use the ${skillName} skill`;
-}
-```
-
-#### Guidance
-
-Place each visual next to the short text it supports. Keep only the calls, files, props, states, and boundaries needed to answer the user's current question or the options to resolve the current discussion point.
-
-You may use one of these, you may use several, it is unlikely you will use all of them. Use your judgement and don't overwhelm the user.
-
-### Evidence
-
-Concrete evidence that the change works. Show a before and after.
-
-Screenshots are S-tier - when the environment is set up for it and the change is visual.
-
-Execution-based evidence is A-tier. Test results, console output. Show the exact test that now fails and passes, using pseudocode.
-
-### Merge Danger
-
-Describe whether it's a one-way or two-way door. You can walk back through two-way doors, but not one-way doors. A PR that is cheap to roll back is lower risk. Changes that involve destructive actions or hard-to-reverse decisions are one-way doors.
-
-The blast radius is the potential impact or scope of the changes introduced by this PR. Consider all possibilities. Examples are layout shift, breakages for consumers, mobile responsiveness, etc.
-
-See [credits](CREDITS.md) for the original [show-me skill](https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md).
+The visuals in the summary come from [show-me](CREDITS.md).

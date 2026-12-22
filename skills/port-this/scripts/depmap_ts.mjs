@@ -3,22 +3,15 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
 /**
- * Deterministic dependency mapper for JS/TS codebases (node stdlib only).
+ * Deterministic dependency mapper for JS/TS codebases. Run it with Bun.
  *
- * Implements the dependency map in references/porting.md.
- * Parses `import ... from '...'`, `export ... from '...'`, and `require('...')`
- * with a line scanner. RELATIVE specifiers only - bare specifiers (npm
- * packages, node builtins) are neither edges nor misses.
+ * Finds `import`, `export ... from`, `import()`, and `require()` with a regular
+ * expression, type imports included. Bun resolves each specifier, so tsconfig
+ * paths, `.js` specifiers for `.ts` files, and workspace packages work. Only
+ * edges between files under --root count.
  *
- * This is a starter: the scanner handles the 95% case. For production runs on
- * codebases with dynamic imports or path aliases (tsconfig "paths"), swap the
- * parse step for ts-morph or the TypeScript compiler API - keep the output
- * contract identical.
- *
- * Usage: node depmap_ts.mjs --root path/to/repo --out path/to/migration/depmap
+ * Usage: bun depmap_ts.mjs --root path/to/repo --out path/to/map
  * Output: edges.tsv, order.txt, cycles.txt (same contract as depmap_python.py)
- *
- * Test: node scripts/depmap_ts.mjs --root fixtures/ts --out /tmp/depmap-ts && diff /tmp/depmap-ts/edges.tsv fixtures/ts/expected_edges.tsv && diff /tmp/depmap-ts/cycles.txt fixtures/ts/expected_cycles.txt && diff /tmp/depmap-ts/order.txt fixtures/ts/expected_order.txt
  */
 
 import { readdirSync, readFileSync, mkdirSync, writeFileSync } from "node:fs";
@@ -51,12 +44,18 @@ function walk(dir, root, acc) {
 // Match the specifier in import/export-from/require lines.
 const SPEC_RE = /(?:from\s+|import\s*\(\s*|require\s*\(\s*|import\s+)["']([^"']+)["']/g;
 
+const unresolved = new Set();
+
 function resolveSpecifier(spec, fromFile, fileSet) {
-  if (!spec.startsWith(".")) return null; // bare specifier: not in-repo
-  const base = resolve(dirname(fromFile), spec);
-  const candidates = [base, ...EXTS.map(e => base + e), ...EXTS.map(e => join(base, "index" + e))];
-  for (const c of candidates) if (fileSet.has(c)) return c;
-  return null; // unresolvable: skipped, per in-repo-only contract
+  let found;
+  try {
+    found = Bun.resolveSync(spec, dirname(fromFile));
+  } catch {
+    // An uninstalled package is expected. A path or alias that fails is a missing edge.
+    if (/^([.~#]|@\/)/.test(spec)) unresolved.add(`${rel(fromFile)}: ${spec}`);
+    return null;
+  }
+  return fileSet.has(found) ? found : null;
 }
 
 function tarjan(nodes, adj) {
@@ -126,10 +125,10 @@ writeFileSync(join(outArg, "order.txt"),
 writeFileSync(join(outArg, "cycles.txt"),
   `# strongly connected components > 1 file: ${cycles.length}\n` + cycles.map(s => s.join("\t") + "\n").join(""));
 console.log(`files=${files.length} edges=${sortedEdges.length} batches=${sccs.length} cycles=${cycles.length}`);
+if (unresolved.size) {
+  console.error(`WARN: ${unresolved.size} import(s) did not resolve, so the order may miss edges:`);
+  for (const u of [...unresolved].sort()) console.error(`  ${u}`);
+}
 if (files.length > 1 && sortedEdges.length === 0) {
-  console.error(
-    "WARN: 0 edges across multiple files. If these files import each other, " +
-    "--root is probably pointing at the wrong directory, or the imports use " +
-    "bare specifiers / tsconfig path aliases (only relative specifiers are mapped)."
-  );
+  console.error("WARN: 0 edges across multiple files. Check that --root is the project folder.");
 }

@@ -1,19 +1,13 @@
 {
   "localOverrides": {
-    "gestures": "Omit the referral to pick-ui-library, which is not installed in hstack.",
-    "prototype": "Omit the referral to pick-ui-library, which is not installed in hstack.",
-    "unslop": "Limit the trigger to prose for other people.",
+    "prototype": "Omit the referrals to pick-ui-library and improve-animations. Refer to emil-design-eng instead of review-animations.",
     "grill-with-docs": "Load the interview and domain rules by relative path. Record confirmed decisions during the interview.",
-    "blast-radius": "Omit the referrals to how, why, and arena, which are not installed in hstack."
+    "blast-radius": "Omit the referrals to how, why, and arena, which are not installed in hstack.",
+    "prune": "Merged from prune-complexity and prune-dead, then rewritten without size targets.",
+    "emil-design-eng": "Keep the upstream description. Omit the referrals to choreograph, which is not installed in hstack.",
+    "pr": "Rewritten around a plain summary. Follows the repo template first."
   },
   "sources": {
-    "0xpili/simplified-technical-english": {
-      "branch": "main",
-      "commit": "1e148d670cba46685ad2b4c3f2354a637a7fdbbe",
-      "skills": {
-        "simplified-technical-english": "."
-      }
-    },
     "caru-ini/stack-diagram": {
       "branch": "main",
       "commit": "7165b892bfabc6541da626d64e2821d6e007f971",
@@ -25,8 +19,7 @@
       "branch": "main",
       "commit": "8b41f6814e682e6c9614ab8537724a0dc72bdc3a",
       "skills": {
-        "blast-radius": "pstack/skills/blast-radius",
-        "unslop": "pstack/skills/unslop"
+        "blast-radius": "pstack/skills/blast-radius"
       },
       "references": {
         "oploop/references/benchmark-checklist.md": "pstack/skills/benchmark-checklist"
@@ -34,13 +27,9 @@
     },
     "emilkowalski/skills": {
       "branch": "main",
-      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
       "skills": {
-        "break-ui": "skills/break-ui",
-        "choreograph": "skills/choreograph",
         "emil-design-eng": "skills/emil-design-eng",
-        "gestures": "skills/gestures",
-        "mobile-native": "skills/mobile-native",
         "prototype": "skills/prototype"
       }
     },
@@ -61,27 +50,12 @@
         "grilling": "skills/productivity/grilling"
       }
     },
-    "rossark0/rossark-motion-skill": {
-      "branch": "main",
-      "commit": "9b20964e32f07f8ac7e2948cd175746fa4a7712f",
-      "skills": {
-        "rossark-motion-skill": "."
-      }
-    },
     "sorrycc/skills": {
       "branch": "master",
       "commit": "de5ab15197014935539a1a4229f5add2625315eb",
       "skills": {
         "ambition": "skills/ambition",
-        "prune-complexity": "skills/prune-complexity",
-        "prune-dead": "skills/prune-dead"
-      }
-    },
-    "yetone/native-feel-skill": {
-      "branch": "master",
-      "commit": "9bd88c6378e1a80a4da165f3ee7bebb761a74945",
-      "skills": {
-        "native-feel-cross-platform-desktop": "."
+        "prune": "skills/prune-complexity"
       }
     }
   },

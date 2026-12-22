@@ -4,7 +4,6 @@
 # SPDX-License-Identifier: Apache-2.0
 """Deterministic dependency mapper for C/C++ codebases (stdlib only).
 
-Implements the dependency map in references/porting.md.
 Parses `#include "..."` directives - quoted includes only. Angle-bracket
 includes (<stdio.h>, <vector>) are system/third-party: neither edges nor
 misses. Each .c/.cc/.cpp file is also linked to its same-stem header when one
@@ -18,8 +17,6 @@ keep the output contract identical.
 Usage:
   python3 depmap_c.py --root path/to/repo --out path/to/migration/depmap
 Output: edges.tsv, order.txt, cycles.txt (same contract as depmap_python.py)
-
-Test: python3 scripts/depmap_c.py --root fixtures/c --out /tmp/depmap-c && diff /tmp/depmap-c/edges.tsv fixtures/c/expected_edges.tsv && diff /tmp/depmap-c/cycles.txt fixtures/c/expected_cycles.txt && diff /tmp/depmap-c/order.txt fixtures/c/expected_order.txt
 """
 
 import argparse

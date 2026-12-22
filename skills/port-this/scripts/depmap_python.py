@@ -4,19 +4,16 @@
 # SPDX-License-Identifier: Apache-2.0
 """Deterministic dependency mapper for Python codebases (stdlib only).
 
-Implements the dependency map in references/porting.md:
   - parses imports via ast (never regex, never agent judgment)
   - in-repo edges only: stdlib and third-party imports are neither edges nor misses
   - emits edges.tsv (one edge per line), order.txt (topological migration order,
     SCC-condensed), cycles.txt (every strongly connected component > 1 file)
   - all output is repo-relative FILE PATHS (e.g. toml/decoder.py), matching
-    depmap_ts.mjs / depmap_c.py and the queue/manifest contract; dotted module
+    depmap_ts.mjs / depmap_c.py; dotted module
     names are used internally for import matching only
 
 Usage:
   python3 depmap_python.py --root path/to/repo --out path/to/migration/depmap
-
-Test: python3 scripts/depmap_python.py --root fixtures/python --out /tmp/depmap-py && diff /tmp/depmap-py/edges.tsv fixtures/python/expected_edges.tsv && diff /tmp/depmap-py/cycles.txt fixtures/python/expected_cycles.txt && diff /tmp/depmap-py/order.txt fixtures/python/expected_order.txt
 
 Determinism: files walked in sorted order, edges and outputs sorted. Two runs
 on the same tree produce byte-identical output.
@@ -49,8 +46,23 @@ def module_name(path: Path, root: Path) -> str:
     return ".".join(parts) if parts else "__init__"
 
 
+def import_name(path, root):
+    """Name the module the way importers do: from the folder above its topmost
+    package. This resolves `src/` layouts and nested projects."""
+    base = path.parent
+    while base != root and (base / "__init__.py").exists():
+        base = base.parent
+    return module_name(path, base)
+
+
 def build_module_index(files, root):
-    return {module_name(p, root): p for p in files}
+    index = {module_name(p, root): p for p in files}
+    for p in files:
+        rel = p.relative_to(root)
+        if rel.parts[0] == "src" and len(rel.parts) > 1:  # packages without __init__.py
+            index.setdefault(module_name(p, root / "src"), p)
+        index.setdefault(import_name(p, root), p)
+    return index
 
 
 def resolve_import(node, current_mod, is_pkg, index):
@@ -103,7 +115,7 @@ def extract_edges(files, root):
         for node in ast.walk(tree):
             if isinstance(node, (ast.Import, ast.ImportFrom)):
                 for dep_mod in resolve_import(node, src_mod, is_pkg, index):
-                    if dep_mod != src_mod:
+                    if index[dep_mod] != path:
                         edges.add((rel[path], rel[index[dep_mod]]))
     return sorted(edges), sorted(rel.values())
 
