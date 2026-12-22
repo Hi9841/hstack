@@ -36,6 +36,7 @@ OpLoop's [benchmark checklist](skills/oploop/references/benchmark-checklist.md) 
 | --- | --- | --- | --- |
 | [`prototype`](skills/prototype/SKILL.md) | On request | "prototype this" | Builds variants you can compare in a live preview. |
 | [`emil-design-eng`](skills/emil-design-eng/SKILL.md) | Auto | "polish this interaction" | Refines press states, hover effects, and transitions. |
+| [`choreograph`](skills/choreograph/SKILL.md) | Auto | "choreograph this" | Sets the order and overlap of related animations. |
 
 ### Measure and optimize
 
@@ -106,6 +107,7 @@ For one skill, replace `skills/*` with its folder, such as `skills/pr`. Some ski
 
 - `grill-with-docs` uses `grilling` and `domain-modeling`.
 - `prepare-repositories` and `port-this` use `enforce-rules` for checks.
+- `emil-design-eng` uses `choreograph` for group animations.
 - `eval-skills` pairs with `write-skills`.
 
 ## Requirements

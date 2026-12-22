@@ -4,8 +4,8 @@
     "grill-with-docs": "Load the interview and domain rules by relative path. Record confirmed decisions during the interview.",
     "blast-radius": "Omit the referrals to how, why, and arena, which are not installed in hstack.",
     "prune": "Merged from prune-complexity and prune-dead, then rewritten without size targets.",
-    "emil-design-eng": "Keep the upstream description. Omit the referrals to choreograph, which is not installed in hstack.",
-    "pr": "Rewritten around a plain summary. Follows the repo template first."
+    "pr": "Rewritten around a plain summary. Follows the repo template first.",
+    "choreograph": "Refer to emil-design-eng instead of animate, find-animation-opportunities, and remove-animations."
   },
   "sources": {
     "caru-ini/stack-diagram": {
@@ -29,6 +29,7 @@
       "branch": "main",
       "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
       "skills": {
+        "choreograph": "skills/choreograph",
         "emil-design-eng": "skills/emil-design-eng",
         "prototype": "skills/prototype"
       }
