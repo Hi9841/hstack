@@ -43,7 +43,7 @@ OpLoop's [benchmark checklist](skills/oploop/references/benchmark-checklist.md) 
 | [`find-animation-opportunities`](skills/find-animation-opportunities/SKILL.md) | Auto | "what could animate here" | Finds places that would benefit from motion. Changes no code. |
 | [`remove-animations`](skills/remove-animations/SKILL.md) | Auto | "this feels over-animated" | Removes motion that slows the interface down or has no purpose. |
 | [`improve-animations`](skills/improve-animations/SKILL.md) | Auto | "improve the animations" | Audits the motion in a codebase and writes plans to fix it. Changes no code. |
-| [`review-animations`](skills/review-animations/SKILL.md) | Command only | `/review-animations` | Reviews motion code against a strict bar. |
+| [`review-animations`](skills/review-animations/SKILL.md) | Auto | "review my animations" | Reviews motion code against a strict bar. |
 
 ### Measure and optimize
 
