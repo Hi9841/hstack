@@ -1,6 +1,5 @@
 {
   "localOverrides": {
-    "prototype": "Omit the referrals to pick-ui-library and improve-animations. Refer to emil-design-eng instead of review-animations.",
     "grill-with-docs": "Load the interview and domain rules by relative path. Record confirmed decisions during the interview.",
     "blast-radius": "Omit the referrals to how, why, and arena, which are not installed in hstack.",
     "prune": "Merged from prune-complexity and prune-dead, then rewritten without size targets.",
@@ -32,8 +31,11 @@
         "choreograph": "skills/choreograph",
         "emil-design-eng": "skills/emil-design-eng",
         "find-animation-opportunities": "skills/find-animation-opportunities",
+        "improve-animations": "skills/improve-animations",
+        "pick-ui-library": "skills/pick-ui-library",
         "prototype": "skills/prototype",
-        "remove-animations": "skills/remove-animations"
+        "remove-animations": "skills/remove-animations",
+        "review-animations": "skills/review-animations"
       }
     },
     "kunchenguid/axi": {

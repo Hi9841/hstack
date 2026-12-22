@@ -6,6 +6,7 @@ My skills and workflows for Claude Code and Codex. [Install them](#install) or o
 
 - **Auto** skills apply when the task fits. The phrases below are examples.
 - **On request** workflows start when you ask for them. Say the phrase, describe the same task, or use a command like `/port-this` in Claude Code or `$port-this` in Codex.
+- **Command only** skills start only with their command. Another skill can still read them.
 
 OpLoop's [benchmark checklist](skills/oploop/references/benchmark-checklist.md) applies to performance claims. The full optimization loop runs on request.
 
@@ -35,11 +36,14 @@ OpLoop's [benchmark checklist](skills/oploop/references/benchmark-checklist.md) 
 | Skill | Mode | Example or scope | What it does |
 | --- | --- | --- | --- |
 | [`prototype`](skills/prototype/SKILL.md) | On request | "prototype this" | Builds variants you can compare in a live preview. |
+| [`pick-ui-library`](skills/pick-ui-library/SKILL.md) | Command only | `/pick-ui-library` | Picks a UI library for the task from a curated list. |
 | [`emil-design-eng`](skills/emil-design-eng/SKILL.md) | Auto | "polish this interaction" | Refines press states, hover effects, and transitions. |
 | [`animate`](skills/animate/SKILL.md) | Auto | "animate this" | Builds one animation, or decides that none is needed. |
 | [`choreograph`](skills/choreograph/SKILL.md) | Auto | "choreograph this" | Sets the order and overlap of related animations. |
 | [`find-animation-opportunities`](skills/find-animation-opportunities/SKILL.md) | Auto | "what could animate here" | Finds places that would benefit from motion. Changes no code. |
 | [`remove-animations`](skills/remove-animations/SKILL.md) | Auto | "this feels over-animated" | Removes motion that slows the interface down or has no purpose. |
+| [`improve-animations`](skills/improve-animations/SKILL.md) | Auto | "improve the animations" | Audits the motion in a codebase and writes plans to fix it. Changes no code. |
+| [`review-animations`](skills/review-animations/SKILL.md) | Command only | `/review-animations` | Reviews motion code against a strict bar. |
 
 ### Measure and optimize
 
@@ -111,6 +115,7 @@ For one skill, replace `skills/*` with its folder, such as `skills/pr`. Some ski
 - `grill-with-docs` uses `grilling` and `domain-modeling`.
 - `prepare-repositories` and `port-this` use `enforce-rules` for checks.
 - `emil-design-eng`, `animate`, and `find-animation-opportunities` use `choreograph` for group animations.
+- `animate` reads `pick-ui-library` when the task needs a component such as a toast or a dropdown.
 - `eval-skills` pairs with `write-skills`.
 
 ## Requirements
