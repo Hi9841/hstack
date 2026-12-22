@@ -3,6 +3,8 @@ language: js
 message: Read the variable as process.env.NAME, so docs/env.md can be checked.
 rule:
   any:
+    - pattern: Bun.env
+    - pattern: import.meta.env
     - pattern: process.env
       not:
         any:
@@ -16,6 +18,8 @@ rule:
       regex: ^env$
       inside: { kind: variable_declarator, stopBy: end, has: { field: value, regex: ^process$ } }
 bad:
+  - Bun.env.PORT
+  - import.meta.env.PORT
   - process.env[key]
   - const all = process.env
   - const { A, ...rest } = process.env

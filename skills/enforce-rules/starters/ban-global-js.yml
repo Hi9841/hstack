@@ -9,6 +9,11 @@ rule:
     - kind: shorthand_property_identifier_pattern # const { fetch } = globalThis
       regex: ^fetch$
       inside: { kind: variable_declarator, stopBy: end, has: { field: value, regex: ^(globalThis|window|self|Bun)$ } }
+    - kind: property_identifier # const { fetch: get } = globalThis
+      regex: ^fetch$
+      inside:
+        kind: pair_pattern
+        inside: { kind: variable_declarator, stopBy: end, has: { field: value, regex: ^(globalThis|window|self|Bun)$ } }
     - pattern: globalThis.fetch
     - pattern: window.fetch
     - pattern: self.fetch
@@ -18,6 +23,7 @@ bad:
   - window.fetch("/cart")
   - const get = fetch
   - const { fetch } = globalThis
+  - "const { fetch: get } = globalThis"
 good:
   - request("/cart")
   - api.fetch("/cart")

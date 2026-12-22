@@ -6,6 +6,8 @@ rule:
   any:
     - pattern: globalThis.Date
     - pattern: window.Date
+    - pattern: self.Date
+    - pattern: global.Date
     - kind: identifier # any use of Date, so an alias is caught too
       regex: ^Date$
       not:
@@ -23,6 +25,7 @@ bad:
   - const { now } = Date
   - const D = Date
   - window.Date.now()
+  - global.Date.now()
 good:
   - new Date(iso)
   - new Date(clock.now())
