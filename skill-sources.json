@@ -4,8 +4,7 @@
     "grill-with-docs": "Load the interview and domain rules by relative path. Record confirmed decisions during the interview.",
     "blast-radius": "Omit the referrals to how, why, and arena, which are not installed in hstack.",
     "prune": "Merged from prune-complexity and prune-dead, then rewritten without size targets.",
-    "pr": "Rewritten around a plain summary. Follows the repo template first.",
-    "choreograph": "Refer to emil-design-eng instead of animate, find-animation-opportunities, and remove-animations."
+    "pr": "Rewritten around a plain summary. Follows the repo template first."
   },
   "sources": {
     "caru-ini/stack-diagram": {
@@ -29,9 +28,12 @@
       "branch": "main",
       "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
       "skills": {
+        "animate": "skills/animate",
         "choreograph": "skills/choreograph",
         "emil-design-eng": "skills/emil-design-eng",
-        "prototype": "skills/prototype"
+        "find-animation-opportunities": "skills/find-animation-opportunities",
+        "prototype": "skills/prototype",
+        "remove-animations": "skills/remove-animations"
       }
     },
     "kunchenguid/axi": {

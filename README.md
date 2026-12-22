@@ -36,7 +36,10 @@ OpLoop's [benchmark checklist](skills/oploop/references/benchmark-checklist.md) 
 | --- | --- | --- | --- |
 | [`prototype`](skills/prototype/SKILL.md) | On request | "prototype this" | Builds variants you can compare in a live preview. |
 | [`emil-design-eng`](skills/emil-design-eng/SKILL.md) | Auto | "polish this interaction" | Refines press states, hover effects, and transitions. |
+| [`animate`](skills/animate/SKILL.md) | Auto | "animate this" | Builds one animation, or decides that none is needed. |
 | [`choreograph`](skills/choreograph/SKILL.md) | Auto | "choreograph this" | Sets the order and overlap of related animations. |
+| [`find-animation-opportunities`](skills/find-animation-opportunities/SKILL.md) | Auto | "what could animate here" | Finds places that would benefit from motion. Changes no code. |
+| [`remove-animations`](skills/remove-animations/SKILL.md) | Auto | "this feels over-animated" | Removes motion that slows the interface down or has no purpose. |
 
 ### Measure and optimize
 
@@ -107,7 +110,7 @@ For one skill, replace `skills/*` with its folder, such as `skills/pr`. Some ski
 
 - `grill-with-docs` uses `grilling` and `domain-modeling`.
 - `prepare-repositories` and `port-this` use `enforce-rules` for checks.
-- `emil-design-eng` uses `choreograph` for group animations.
+- `emil-design-eng`, `animate`, and `find-animation-opportunities` use `choreograph` for group animations.
 - `eval-skills` pairs with `write-skills`.
 
 ## Requirements
