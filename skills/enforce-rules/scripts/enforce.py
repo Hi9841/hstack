@@ -8,13 +8,15 @@
     uv run enforce.py init REPO [STARTER ...]     copy the linter and starter rules into REPO
     uv run enforce.py tree LANGUAGE CODE          show how CODE parses, to write a rule
 
-Each file in `rules/` next to this script is one rule. The examples of a rule run
-before the rule does, so a rule that cannot fail stops the run. It reads the files
-git does not ignore, changes nothing, and prints problems in a fixed order.
+Each file in `rules/` next to this script is one rule: YAML for a shape of code, or
+Python for anything deeper. The examples of a rule run before the rule does, so a
+rule that cannot fail stops the run. It reads the files git does not ignore, changes
+nothing, and prints problems in a fixed order.
 
 Exit codes: 0 clean, 1 the code breaks a rule, 2 a rule is broken.
 """
 
+import importlib.util
 import re
 import shutil
 import subprocess
@@ -44,9 +46,7 @@ LANGUAGES = {
     "bash": {".sh": "bash", ".bash": "bash"},
     "css": {".css": "css"},
 }
-CODE = {suffix for suffixes in LANGUAGES.values() for suffix in suffixes}
-MATCHER = {"rule", "constraints", "utils"}
-SCOPE = {"language", "files", "ignores"}
+PARSERS = {suffix: parser for suffixes in LANGUAGES.values() for suffix, parser in suffixes.items()}
 IGNORE = re.compile(r"enforce-ignore\s+([\w-]+)(?:\s*:\s*(.*?))?\s*(?:\*/|-->)?\s*$")
 
 
@@ -55,194 +55,169 @@ class BrokenRule(Exception):
 
 
 def as_list(value):
-    return value if isinstance(value, list) else [value]
+    return value if isinstance(value, list | tuple) else [value]
 
 
-def check_keys(data, allowed, required):
-    if not isinstance(data, dict):
-        raise BrokenRule("expected a mapping")
-    if unknown := sorted(set(data) - allowed):
-        raise BrokenRule(f"unknown key: {', '.join(unknown)}")
-    if missing := sorted(key for key in required if not data.get(key)):
-        raise BrokenRule(f"missing: {', '.join(missing)}")
+class Repo:
+    """The files a rule can see: the repository, or the files of one example."""
 
+    def __init__(self, paths, read, example=False):
+        self.paths, self._read, self._example = sorted(paths), read, example
+        self._text, self._trees = {}, {}
 
-def find(source, parser, matcher):
-    try:
-        return SgRoot(source, parser).root().find_all({k: matcher[k] for k in MATCHER if k in matcher})
-    except Exception as error:  # ast-grep raises plain exceptions for a bad matcher
-        raise BrokenRule("bad `rule`: " + " ".join(str(error).split())) from None
-
-
-class Finder:
-    """Finds syntax in the files of one language, or text in any file."""
-
-    def __init__(self, data):
-        self.data = data
-        self.text = re.compile(data["text"], re.M) if "text" in data else None
-        if self.text is None and data.get("language") not in LANGUAGES:
-            raise BrokenRule(f"`language` must be one of: {', '.join(LANGUAGES)}")
-        for glob in [*as_list(data.get("files", [])), *as_list(data.get("ignores", []))]:
+    def files(self, files="**", ignores=(), language=None):
+        """Paths that match a glob. A glob that matches nothing is a mistake, except in an example."""
+        for glob in [*as_list(files), *as_list(ignores)]:
             if glob.startswith(("./", "/")) or "\\" in glob:
                 raise BrokenRule(f"write `{glob}` relative to the repository, with forward slashes")
 
-    def parser(self, path):
-        return "text" if self.text else LANGUAGES[self.data["language"]].get(PurePosixPath(path).suffix)
-
-    def example_parser(self):
-        return "text" if self.text else next(iter(LANGUAGES[self.data["language"]].values()))
-
-    def paths(self, repo):
-        def matches(path, key, default):
-            return any(PurePosixPath(path).full_match(glob) for glob in as_list(self.data.get(key, default)))
+        def matches(path, globs):
+            return any(PurePosixPath(path).full_match(glob) for glob in as_list(globs))
 
         # An exempt file that is gone is stale. An exempt pattern may match nothing today.
-        exempt = [glob for glob in as_list(self.data.get("ignores", [])) if "*" not in glob]
-        for glob in [*as_list(self.data.get("files", [])), *exempt]:
-            if not any(PurePosixPath(path).full_match(glob) for path in repo):
+        for glob in [*as_list(files), *(glob for glob in as_list(ignores) if "*" not in glob)]:
+            if not self._example and not any(matches(path, glob) for path in self.paths):
                 raise BrokenRule(f"`{glob}` matches no file")
-        found = [path for path in repo if self.parser(path) and matches(path, "files", ["**"])]
-        if not found:
+        suffixes = LANGUAGES[language] if language else None
+        found = [p for p in self.paths if matches(p, files) and (not suffixes or PurePosixPath(p).suffix in suffixes)]
+        if not found and not self._example:
             raise BrokenRule("no file has this language and path")
-        return [path for path in found if not matches(path, "ignores", [])]
+        return [path for path in found if not matches(path, ignores)]
 
-    def matches(self, source, parser):
-        """Yield (line, column, name) for each match."""
-        if self.text:
-            for match in self.text.finditer(source):
-                start = source.rfind("\n", 0, match.start()) + 1
-                yield source.count("\n", 0, match.start()) + 1, match.start() - start + 1, match[match.lastindex or 0]
-            return
-        for node in find(source, parser, self.data):
-            captured = node.get_match(self.data["name"]) if "name" in self.data else None
-            start = node.range().start
-            yield start.line + 1, start.column + 1, (captured or node).text().strip("\"'`")
+    def read(self, path):
+        if path not in self._text:
+            self._text[path] = self._read(path)
+        return self._text[path]
 
-
-class SyntaxRule:
-    """Code that must not appear."""
-
-    def __init__(self, data):
-        check_keys(data, MATCHER | SCOPE | {"message", "bad", "good"}, {"language", "rule", "message", "bad", "good"})
-        self.message, self.data, self.finder = data["message"], data, Finder(data)
-
-    def test(self):
-        for kind, wanted in (("bad", True), ("good", False)):
-            for source in as_list(self.data[kind]):
-                parser = self.finder.example_parser()
-                if SgRoot(source, parser).root().find({"rule": {"kind": "ERROR"}}):
-                    raise BrokenRule(f"`{kind}` example does not parse: {source.strip()}")
-                if any(self.finder.matches(source, parser)) != wanted:
-                    raise BrokenRule(f"{'misses a `bad`' if wanted else 'flags a `good`'} example: {source.strip()}")
-
-    def run(self, repo, read):
-        for path in self.finder.paths(repo):
-            for line, column, _ in self.finder.matches(read(path), self.finder.parser(path)):
-                yield path, line, column, self.message
+    def tree(self, path):
+        """The root syntax node of a file."""
+        if path not in self._trees:
+            self._trees[path] = SgRoot(self.read(path), PARSERS[PurePosixPath(path).suffix]).root()
+        return self._trees[path]
 
 
-class CompareRule:
-    """Two lists of names that must be equal, such as variables in code and in docs."""
+class YamlRule:
+    """A shape of code that must not appear."""
 
-    def __init__(self, data):
-        check_keys(data, {"message", "compare"}, {"message", "compare"})
-        if not isinstance(data["compare"], dict) or len(data["compare"]) != 2:
-            raise BrokenRule("`compare` needs exactly two sides")
-        self.message, self.sides = data["message"], {}
-        for label, side in data["compare"].items():
-            if isinstance(side, dict) and "text" in side:
-                check_keys(side, {"text", "files", "ignores", "examples"}, {"text", "files", "examples"})
-            else:
-                check_keys(side, MATCHER | SCOPE | {"name", "examples"}, {"language", "rule", "examples"})
-            self.sides[label] = Finder(side)
+    def __init__(self, file):
+        data = yaml.safe_load(file.read_text(encoding="utf-8"))
+        required = {"language", "rule", "message", "bad", "good"}
+        if not isinstance(data, dict):
+            raise BrokenRule("expected a mapping")
+        if unknown := sorted(set(data) - required - {"files", "ignores", "constraints", "utils"}):
+            raise BrokenRule(f"unknown key: {', '.join(unknown)}")
+        if missing := sorted(key for key in required if not data.get(key)):
+            raise BrokenRule(f"missing: {', '.join(missing)}")
+        if data["language"] not in LANGUAGES:
+            raise BrokenRule(f"`language` must be one of: {', '.join(LANGUAGES)}")
+        self.data, self.message = data, data["message"]
+        self.matcher = {key: data[key] for key in ("rule", "constraints", "utils") if key in data}
+        suffix = next(iter(LANGUAGES[data["language"]]))
+        self.bad, self.good = ([{f"example{suffix}": code} for code in as_list(data[key])] for key in ("bad", "good"))
 
-    def test(self):
-        for label, finder in self.sides.items():
-            for source, wanted in finder.data["examples"].items():
-                names = sorted({name for *_, name in finder.matches(source, finder.example_parser())})
-                if names != sorted(wanted):
-                    raise BrokenRule(f"`{label}` finds {names}, not {sorted(wanted)}, in: {source.strip()}")
-
-    def run(self, repo, read):
-        found = {}
-        for label, finder in self.sides.items():
-            found[label] = {}
-            for path in finder.paths(repo):
-                for line, column, name in finder.matches(read(path), finder.parser(path)):
-                    found[label].setdefault(name, (path, line, column))
-        for here, there in (list(found), list(found)[::-1]):
-            for name in found[here].keys() - found[there].keys():
-                yield *found[here][name], f"`{name}` is in {here} but not in {there}. {self.message}"
+    def check(self, repo):
+        # The paths of a rule do not apply to its examples.
+        scope = {} if repo._example else {key: self.data[key] for key in ("files", "ignores") if key in self.data}
+        for path in repo.files(**scope, language=self.data["language"]):
+            for node in repo.tree(path).find_all(self.matcher):
+                yield path, node
 
 
-def load(names):
-    files = {path.stem: path for path in sorted((HERE / "rules").glob("*.y*ml"))}
-    if not files:
-        raise BrokenRule("no rules in " + str(HERE / "rules"))
-    if unknown := [name for name in names if name not in files]:
-        raise BrokenRule(f"no such rule: {', '.join(unknown)}")
-    return {name: path for name, path in files.items() if not names or name in names}, set(files)
+class PythonRule:
+    """A `check(repo)` function that yields what is wrong."""
+
+    def __init__(self, file):
+        spec = importlib.util.spec_from_file_location(file.stem.replace("-", "_"), file)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        if missing := [name for name in ("MESSAGE", "BAD", "GOOD", "check") if not getattr(module, name, None)]:
+            raise BrokenRule(f"missing: {', '.join(missing)}")
+        self.message, self.bad, self.good, self.check = module.MESSAGE, module.BAD, module.GOOD, module.check
+
+
+def problems_of(rule, repo):
+    """Yield (path, line, column, message). A rule yields a path, a node or line number, and maybe a message."""
+    for path, place, *message in rule.check(repo):
+        line, column = (
+            (place, 1) if isinstance(place, int) else (place.range().start.line + 1, place.range().start.column + 1)
+        )
+        yield path, line, column, message[0] if message else rule.message
+
+
+def test_examples(rule):
+    for kind, examples, wanted in (("bad", rule.bad, True), ("good", rule.good, False)):
+        for files in examples:
+            repo = Repo(files, files.__getitem__, example=True)
+            shown = " | ".join(" ".join(code.split()) for code in files.values())
+            for path in repo.paths:
+                if PurePosixPath(path).suffix in PARSERS and repo.tree(path).find({"rule": {"kind": "ERROR"}}):
+                    raise BrokenRule(f"`{kind}` example does not parse: {shown}")
+            if any(True for _ in problems_of(rule, repo)) != wanted:
+                raise BrokenRule(f"{'misses a `bad`' if wanted else 'flags a `good`'} example: {shown}")
+
+
+def run_rule(file, repo):
+    try:
+        rule = (PythonRule if file.suffix == ".py" else YamlRule)(file)
+        test_examples(rule)
+        return list(problems_of(rule, repo))
+    except BrokenRule:
+        raise
+    except Exception as error:  # a rule is code, so it can fail in any way
+        raise BrokenRule(f"{type(error).__name__}: {' '.join(str(error).split())}") from None
 
 
 def check(names):
     git = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=HERE, capture_output=True, text=True, check=True)
     root = Path(git.stdout.strip())
-    listed = subprocess.run(
-        ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
-        cwd=root,
-        capture_output=True,
-        check=True,
-    )
+    command = ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"]
+    listed = subprocess.run(command, cwd=root, capture_output=True, check=True).stdout.decode().split("\0")
     # The rules quote bad code on purpose, so the linter's own folder is not checked.
     own = HERE.relative_to(root).as_posix() + "/"
-    repo = sorted(
-        {p for p in listed.stdout.decode().split("\0") if p and not p.startswith(own) and (root / p).is_file()}
-    )
-    cache = {}
+    paths = {path for path in listed if path and not path.startswith(own) and (root / path).is_file()}
+    repo = Repo(paths, lambda path: (root / path).read_text(encoding="utf-8", errors="replace"))
 
-    def read(path):
-        if path not in cache:
-            cache[path] = (root / path).read_text(encoding="utf-8", errors="replace")
-        return cache[path]
+    rules = {file.stem: file for file in sorted((HERE / "rules").iterdir()) if file.suffix in (".yml", ".yaml", ".py")}
+    if not rules:
+        raise BrokenRule(f"no rules in {HERE / 'rules'}")
+    if unknown := [name for name in names if name not in rules]:
+        raise BrokenRule(f"no such rule: {', '.join(unknown)}")
+    active = [name for name in rules if not names or name in names]
 
-    rules, known = load(names)
     problems, broken = [], []
-    for name, file in rules.items():
+    for name in active:
         try:
-            data = yaml.safe_load(file.read_text(encoding="utf-8"))
-            rule = (CompareRule if isinstance(data, dict) and "compare" in data else SyntaxRule)(data)
-            rule.test()
-            problems += [(path, line, column, name, message) for path, line, column, message in rule.run(repo, read)]
-        except (BrokenRule, yaml.YAMLError, re.error) as error:
-            broken.append(f"{file.relative_to(root).as_posix()}: {error}")
+            found = run_rule(rules[name], repo)
+            problems += [(path, line, column, name, message) for path, line, column, message in found]
+        except BrokenRule as error:
+            broken.append(f"{rules[name].relative_to(root).as_posix()}: {error}")
 
     ignored = set()
-    for path in repo:
+    for path in repo.paths:
         # Documents may mention the comment. Only code can use it.
-        if PurePosixPath(path).suffix not in CODE or "enforce-ignore" not in (source := read(path)):
+        if PurePosixPath(path).suffix not in PARSERS or "enforce-ignore" not in repo.read(path):
             continue
-        for number, text in enumerate(source.splitlines(), 1):
+        for number, text in enumerate(repo.read(path).splitlines(), 1):
             if not (comment := IGNORE.search(text)):
                 continue
             name, reason = comment[1], comment[2]
             hits = {p for p in problems if p[0] == path and p[3] == name and p[1] in (number, number + 1)}
-            if name not in known:
+            if name not in rules:
                 problems.append((path, number, 1, "enforce-ignore", f"There is no rule `{name}`."))
             elif not reason:
                 problems.append((path, number, 1, "enforce-ignore", f"Add the reason: `enforce-ignore {name}: why`."))
-            elif name in rules and not hits and not broken:
-                problems.append(
-                    (path, number, 1, "enforce-ignore", f"Nothing here breaks `{name}`. Remove the comment.")
-                )
-            else:
+            elif hits:
                 ignored |= hits
+            elif name in active and not broken:
+                message = f"Nothing here breaks `{name}`. Remove the comment."
+                problems.append((path, number, 1, "enforce-ignore", message))
 
     for message in broken:
         print(f"broken rule {message}", file=sys.stderr)
     problems = sorted(set(problems) - ignored)
     for path, line, column, name, message in problems:
         print(f"{path}:{line}:{column}: {name}: {message}")
-    print(f"enforce: {len(rules)} rules, {len(repo)} files, {len(problems)} problems, {len(ignored)} ignored")
+    print(f"enforce: {len(active)} rules, {len(paths)} files, {len(problems)} problems, {len(ignored)} ignored")
     return 2 if broken else 1 if problems else 0
 
 
@@ -261,23 +236,23 @@ def tree(language, source):
 
 
 def init(repo, starters):
-    source, target = HERE.parent / "starters", Path(repo) / "tools" / "enforce"
-    if unknown := [name for name in starters if not (source / f"{name}.yml").exists()]:
-        available = ", ".join(sorted(path.stem for path in source.glob("*.yml")))
-        raise BrokenRule(f"no such starter: {', '.join(unknown)}. Available: {available}")
+    target = Path(repo) / "tools" / "enforce"
+    available = {file.stem: file for file in sorted((HERE.parent / "starters").iterdir())}
+    if unknown := [name for name in starters if name not in available]:
+        raise BrokenRule(f"no such starter: {', '.join(unknown)}. Available: {', '.join(available)}")
     (target / "rules").mkdir(parents=True, exist_ok=True)
     shutil.copy(__file__, target / "enforce.py")
     for name in starters:
-        if (rule := target / "rules" / f"{name}.yml").exists():
-            print(f"kept {rule}")
-        else:
-            shutil.copy(source / f"{name}.yml", rule)
-            print(f"added {rule}")
+        rule = target / "rules" / available[name].name
+        if not rule.exists():
+            shutil.copy(available[name], rule)
+        print(rule)
     print(f"Run: uv run {(target / 'enforce.py').relative_to(repo).as_posix()}")
     return 0
 
 
 if __name__ == "__main__":
+    sys.dont_write_bytecode = True
     sys.stdout.reconfigure(encoding="utf-8")
     sys.stderr.reconfigure(encoding="utf-8")
     try:

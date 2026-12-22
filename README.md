@@ -25,7 +25,7 @@ OpLoop's [benchmark checklist](skills/oploop/references/benchmark-checklist.md) 
 | --- | --- | --- | --- |
 | [`axi`](skills/axi/SKILL.md) | Auto | "design a CLI for agents" | Defines commands, output formats, and errors for agent use. |
 | [`port-this`](skills/port-this/SKILL.md) | On request | "port this" | Migrates an app, service, or library and verifies behavior against the original. |
-| [`enforce-rules`](skills/enforce-rules/SKILL.md) | Auto | "make this fail" | Adds a linter to the repo and turns a convention or repeated mistake into a rule that fails. |
+| [`enforce-rules`](skills/enforce-rules/SKILL.md) | Auto | "make sure this bug never happens again" | Writes a custom lint rule after a bug, so the same mistake fails a check. |
 | [`blast-radius`](skills/blast-radius/SKILL.md) | Auto | "what could this break" | Checks which callers a change can break. |
 | [`prune`](skills/prune/SKILL.md) | On request | "prune this" | Removes dead code, then simplifies what is left without changing behavior. |
 | [`pr`](skills/pr/SKILL.md) | Auto | "write the PR description" | Explains the change, the evidence, and the merge risks for a reviewer in a hurry. |
@@ -53,6 +53,29 @@ OpLoop's [benchmark checklist](skills/oploop/references/benchmark-checklist.md) 
 | [`eval-skills`](skills/eval-skills/SKILL.md) | On request | "evaluate this skill" | Runs fresh agents with and without a skill and compares the results. |
 
 ## Install
+
+### Ask your agent
+
+Paste this into Claude Code, Codex, Cursor, or any agent that can run commands:
+
+```text
+Set up the agent environment from https://github.com/Hi9841/hstack on this computer.
+
+1. Clone the repo to ~/hstack, or pull it if it is already there. Read README.md, examples/AGENTS.md, and examples/.claude/CLAUDE.md.
+2. Find which coding agents I use and where each one reads its global skills and instructions. If several share one folder through links, keep the links and change the real folder once.
+3. Copy everything you are about to change to ~/hstack-backups/<date and time>.
+4. Copy every folder in skills/ to each global skills folder. Replace a skill only if it came from hstack. If I have a different skill with the same name, ask me. Leave my other skills alone. If the repo has dropped a skill it used to have and I still have it, list it and ask before you remove it.
+5. Install examples/AGENTS.md as ~/AGENTS.md. If I already have global instructions, keep mine, show me the lines you would add, and ask before you merge them.
+6. Make each agent load that file. Claude Code imports it from ~/.claude/CLAUDE.md, as in examples/.claude/CLAUDE.md. For the others, use a link or their own global instructions file.
+7. In Claude Code, also set "attribution": {"commit": ""} in ~/.claude/settings.json and keep my other settings.
+8. Check that uv and bun are installed. If one is missing, tell me the install command and what needs it.
+
+Then compare the installed skills with the repo file by file, and tell me what you installed, what you skipped, where the backup is, and whether I need to restart anything.
+```
+
+To update later, paste it again.
+
+### Install by hand
 
 Clone the repo and copy the skill folders you want. Keep each folder intact so the skill can find its scripts and references.
 

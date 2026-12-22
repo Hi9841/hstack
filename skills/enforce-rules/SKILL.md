@@ -1,74 +1,87 @@
 ---
 name: enforce-rules
-description: Use when the user wants a mistake or convention to fail automatically instead of being caught in review, such as "make this fail", "stop people using X", or "keep these in sync". Includes a linter for custom rules.
+description: Use on every bug fix, before you report it done. Writes a custom lint rule that stops that kind of bug from coming back, or decides that none fits. Also use when the user wants a convention or a way of working to fail automatically.
 ---
 
 # Enforce rules
 
-Turn a rule people have to remember into a check that gives the same answer every time. This skill ships the linter. A rule is a short YAML file, so do not write a new checker for each one.
+When you find a bug, fix it, then write a lint rule that would have caught it. The next person or agent who makes the same mistake gets a failed check that tells them what to do.
 
-If the user asks what to enforce, look for evidence first: corrections repeated in reviews and past sessions, fixes that keep coming back, and "never" and "always" lines in `AGENTS.md`.
+## 1. Name the mistake
 
-## Pick the place
+Ask what made the bug possible, not where it showed up. The rule covers the mistake everywhere, not the one line.
 
-Use the first that works:
+| The bug | The rule |
+| --- | --- |
+| An order was lost because `db.save()` was not awaited | Every call to a function that writes must be awaited or returned |
+| A worker hung on a request with no timeout | Every request sets a timeout |
+| A listener leaked after the panel closed | A file that calls `addEventListener` also removes it, or passes a `signal` |
+| A new status showed a blank badge | Every value of `Status` has an entry in `labels` |
+| A deadlock when two calls took locks in a different order | `accounts` is always locked before `ledger` in a function |
 
-1. **The API or type**, so the wrong code cannot be written.
-2. **A rule the repo's linter already ships.** See [built-in rules](references/built-in-rules.md).
-3. **The linter in this skill**, for anything one file's syntax shows, and for two lists that must match, such as docs and code.
-4. **The action itself**, when the rule is about running something. Make the script refuse, and add an agent permission rule, which covers only that agent.
+A stricter type counts only if a command in CI checks types. If nothing runs the type checker, write the rule.
 
-If none fits, the rule is taste. Say so and leave it as prose.
+Some bugs have no pattern, such as a wrong formula or a typo in one place. A rule for those would only match the old line. Write a regression test and say why there is no rule.
 
-## Add the linter
+## 2. Write the rule
 
-It needs `uv`, and it works for JavaScript, TypeScript, Rust, Python, Go, C, C++, C#, Java, Kotlin, Swift, Bash, and CSS.
+If a linter the repo already runs has a rule for it, turn that on as an error. See [built-in rules](references/built-in-rules.md). Otherwise add your own to the linter in this skill, which runs with `uv`:
 
 ```sh
-uv run <skill>/scripts/enforce.py init <repo> [starter ...]
+uv run <skill>/scripts/enforce.py init <repo>
 ```
 
-This copies the linter to `tools/enforce/` with the starters you name. Start from the closest one and edit it:
-
-| Starter | Enforces |
-| --- | --- |
-| `ban-global-js`, `ban-call-python` | Use our wrapper, not the original |
-| `use-clock-js` | Read a built-in through one module, aliases included |
-| `field-type-rust` | Struct fields use a wrapper type |
-| `env-docs-js` with `static-env-js` | A documented list equals what the code uses |
-| `explain-suppression-js`, `-rust`, `-python` | Other linters cannot be switched off without a reason |
-
-A rule looks like this. [Writing rules](references/writing-rules.md) covers matchers and comparisons.
+That puts the linter in `tools/enforce/`. Each file in `tools/enforce/rules/` is one rule. Use YAML when the mistake is a shape of code, and Python when you have to follow something: what else the function does, the order of calls, a type, or another file. Go as deep as the bug needs.
 
 ```yaml
-# tools/enforce/rules/use-request.yml
-language: js # every JS and TS extension
-ignores: ["src/http.ts"]
-message: Use `request` from src/http.ts. It adds the auth header.
+# rules/await-writes.yml
+language: js
+message: Await this write. An unawaited save lost orders when the process exited.
 rule:
-  kind: identifier
-  regex: ^fetch$
+  pattern: db.$METHOD($$$ARGS)
+  not: { inside: { any: [{ kind: await_expression }, { kind: return_statement }] } }
 bad:
-  - fetch("/cart")
-  - const get = fetch
+  - db.save(order)
 good:
-  - api.fetch("/cart")
+  - await db.save(order)
 ```
 
-The linter runs the examples before the rule. It exits 2 if an example gives the wrong answer or a path matches no file, and 1 if the code breaks a rule.
+```python
+# rules/listener-cleanup.py
+MESSAGE = "Remove this listener or pass a `signal`. A closed panel kept handling events."
+BAD = [{"a.ts": 'window.addEventListener("resize", draw)'}]
+GOOD = [
+    {"a.ts": 'window.addEventListener("resize", draw); window.removeEventListener("resize", draw)'},
+    {"a.ts": 'window.addEventListener("resize", draw, { signal })'},
+]
 
-## Make it hold
 
-- **Message.** Name the replacement and the reason. It is all the next agent reads.
-- **Bad examples.** Include the other ways someone would write the same thing without meaning to cheat, such as an alias or `window.fetch`. Stop there, and report what still gets through.
-- **Good examples.** Include look-alikes that must pass.
-- **Existing violations.** Fix them when the change is safe, and think about each one: a timer and a timestamp may need different replacements. If there are too many, report the count and ask.
-- **Exceptions.** `// enforce-ignore RULE: reason` allows one line. Without a reason, or when it is not needed, it fails.
-- **Other linters.** If you used a built-in rule, add the suppression starter for that language, because a disable comment is the first thing an agent tries.
-- **Run it everywhere.** Add `uv run tools/enforce/enforce.py` to the command the repo already uses for checks. Confirm CI runs that command and has `uv`, for example from `astral-sh/setup-uv`. Break the rule in a real file once and watch that command fail.
+def check(repo):
+    for path in repo.files(language="js"):
+        root = repo.tree(path)
+        removed = {call["EVENT"].text() for call in root.find_all(pattern="$T.removeEventListener($EVENT, $$$REST)")}
+        for call in root.find_all(pattern="$T.addEventListener($EVENT, $$$REST)"):
+            if call["EVENT"].text() not in removed and "signal" not in call.text():
+                yield path, call
+```
 
-## Remove the prose
+[Writing rules](references/writing-rules.md) has the matchers and the Python API.
 
-Delete the instruction the check replaces. Keep the line if the check covers only some of the people or agents it is meant for.
+- The first `bad` example is the code that had the bug. The first `good` example is your fix.
+- Add the other ways someone would make the same mistake, and look-alikes that are fine.
+- The message says what to do and what went wrong last time. It is all the next agent reads.
 
-Report the rule, the command that runs it, the failing output, what you changed to comply, and what can still get through.
+The linter runs the examples first and refuses a rule that gets one wrong.
+
+## 3. Use it
+
+- **Check it against the real bug.** Put the old code back, watch the rule catch it, and restore the fix.
+- **Fix the others.** The rule often finds the same bug in more places. Fix those that are clearly wrong. If there are many, or you are not sure, list them and ask.
+- **Connect it** to the check command the repo already uses, and make sure CI runs that and installs `uv`, for example with `astral-sh/setup-uv`.
+- **Remove a written instruction** that the rule now replaces.
+
+One line can be allowed with `// enforce-ignore RULE: reason`. When you use another linter's rule, add the starter `explain-suppression-js`, `-rust`, or `-python`, so a disable comment needs a reason too.
+
+In a repo that belongs to someone else, describe the rule and offer it. Do not add the linter to their project unasked.
+
+Report the bug, the mistake behind it, the rule, what else it found, and what it cannot catch.

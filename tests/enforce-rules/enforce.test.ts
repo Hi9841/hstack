@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 
 const skill = join(import.meta.dir, "../../skills/enforce-rules");
-const starters = readdirSync(join(skill, "starters")).map((f) => f.replace(".yml", ""));
+const starters = readdirSync(join(skill, "starters")).map((f) => f.replace(/\.\w+$/, ""));
 const read = (path: string) => readFileSync(join(skill, path), "utf8").replaceAll("\r\n", "\n");
 
 function run(cwd: string, ...args: string[]) {
@@ -58,7 +58,7 @@ test("every starter passes its own examples and a clean repo", () => {
 test.each([
   ["src/a.tsx", "export const a = () => window.fetch('/');", "ban-global-js"],
   ["src/a.mjs", "const D = Date;", "use-clock-js"],
-  ["src/a.ts", "export const a = process.env.NEW;", "env-docs-js: `NEW` is in the code but not in docs/env.md"],
+  ["src/a.ts", "export const a = process.env.NEW;", "env-docs-js: Add `NEW` to docs/env.md"],
   ["src/a.ts", "export const a = process.env[key];", "static-env-js"],
   ["src/a.ts", "/* oxlint-disable */", "explain-suppression-js"],
   ["src/layers/a.rs", "pub struct A { bias: Option<Vec<f32>> }", "field-type-rust"],
@@ -89,7 +89,7 @@ test.each([
   ["a good example that fails", rule.replace('good: ["b"]', 'good: ["a"]'), "flags a `good` example"],
   ["an example that does not parse", rule.replace('good: ["b"]', 'good: ["const = ;"]'), "does not parse"],
   ["a misspelled key", `${rule}file: src\n`, "unknown key: file"],
-  ["a misspelled matcher", rule.replace("regex:", "regx:"), "bad `rule`"],
+  ["a misspelled matcher", rule.replace("regex:", "regx:"), "unknown field `regx`"],
   ["a path that matches nothing", `${rule}files: srcc/**\n`, "`srcc/**` matches no file"],
   ["a path with ./", `${rule}files: ./src/**\n`, "relative to the repository"],
   ["an unknown language", rule.replace("js", "cobol"), "`language` must be one of"],
@@ -108,6 +108,39 @@ test("an exempt file must exist, but an exempt pattern may match nothing", () =>
   expect(check()).toMatchObject({ exitCode: 0 });
   write("tools/enforce/rules/r.yml", `${rule}ignores: [src/gone.ts]\n`);
   expect(check()).toMatchObject({ exitCode: 2 });
+});
+
+const deep = `MESSAGE = "m"
+BAD = [{"a.ts": "a()"}]
+GOOD = [{"a.ts": "b()"}]
+
+
+def check(repo):
+    for path in repo.files("src/**", language="js"):
+        for node in repo.tree(path).find_all(pattern="a()"):
+            yield path, node
+`.replace('"src/**", ', "");
+test.each([
+  ["no examples", deep.replace(/BAD.*\n/, ""), "missing: BAD"],
+  ["a bad example that passes", deep.replace('"a()"}]', '"c()"}]'), "misses a `bad` example"],
+  ["a good example that fails", deep.replace('"b()"', '"a()"'), "flags a `good` example"],
+  ["a crash", deep.replace("yield path, node", "yield path, nope"), "NameError"],
+  ["a syntax error", deep.replace("def check(repo):", "def check(repo)"), "SyntaxError"],
+  ["a path that matches nothing", deep.replace('files(language', 'files("srcc/**", language').replace("a.ts", "srcc/a.ts"), "`srcc/**` matches no file"],
+])("a Python rule with %s stops the run", (_, text, message) => {
+  const { write, check } = repo({ "src/x.ts": "export {};" });
+  write("tools/enforce/rules/r.py", text);
+  const { exitCode, out } = check();
+  expect(out).toContain(message);
+  expect(exitCode).toBe(2);
+});
+
+test("a Python rule reports the place and can be ignored with a reason", () => {
+  const { write, check } = repo({ "src/x.ts": "b();\n  a();" });
+  write("tools/enforce/rules/r.py", deep);
+  expect(check().out).toContain("src/x.ts:2:3: r: m");
+  write("src/x.ts", "b();\n  a(); // enforce-ignore r: needed here");
+  expect(check()).toMatchObject({ exitCode: 0 });
 });
 
 test("a repo without rules stops the run", () => {
@@ -139,16 +172,12 @@ test("every listed language parses", () => {
   }
 }, 30_000);
 
-test("the rules in the documentation work", () => {
-  const block = (path: string) => read(path).match(/```yaml\n(.*?)```/s)![1]!;
-  const { write, check } = repo({
-    "src/http.ts": "export const request = fetch;",
-    "include/engine.h": "int engine_run(void);",
-    "ffi/lib.rs": 'pub extern "C" fn engine_run() -> i32 { 0 }',
-  });
-  write("tools/enforce/rules/skill.yml", block("SKILL.md"));
-  write("tools/enforce/rules/guide.yml", block("references/writing-rules.md"));
-  expect(check().out).toContain("2 rules, 3 files, 0 problems");
-  write("include/engine.h", "int engine_run(void); int engine_stop(void);");
-  expect(check()).toMatchObject({ exitCode: 1 });
+test("the rules in the skill work", () => {
+  const block = (language: string) => read("SKILL.md").match(new RegExp("```" + language + "\\n(.*?)```", "s"))![1]!;
+  const { write, check } = repo({ "src/x.ts": "await db.save(order);" });
+  write("tools/enforce/rules/await-writes.yml", block("yaml"));
+  write("tools/enforce/rules/listener-cleanup.py", block("python"));
+  expect(check().out).toContain("2 rules, 1 files, 0 problems");
+  write("src/x.ts", 'db.save(order);\nwindow.addEventListener("resize", draw);');
+  expect(check().out).toContain("2 problems");
 });
