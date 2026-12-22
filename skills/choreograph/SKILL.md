@@ -13,7 +13,7 @@ If the user runs this skill on its own, with no request attached, reply only wit
 
 Otherwise, start on the request.
 
-This skill handles the relationships *between* animations: order, overlap, timing and stillness. A single animation's easing, duration and origin, and whether something should animate at all, belong to [`emil-design-eng`](../emil-design-eng/SKILL.md).
+This skill handles the relationships *between* animations: order, overlap, timing and stillness. A single animation's easing, duration and origin, and whether something should animate at all, belong to [`emil-design-eng`](../emil-design-eng/SKILL.md). Once two or more things move in response to the same event, the decisions here apply.
 
 ## Operating Posture
 
