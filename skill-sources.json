@@ -1,4 +1,9 @@
 {
+  "localSkills": {
+    "design-principles": "skills/design-principles",
+    "project-goals": "skills/project-goals",
+    "empirical-research": "skills/empirical-research"
+  },
   "localOverrides": {
     "grill-with-docs": "Load the interview and domain rules by relative path. Record confirmed decisions during the interview.",
     "blast-radius": "Omit the referrals to how, why, and arena, which are not installed in hstack.",

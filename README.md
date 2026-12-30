@@ -4,10 +4,7 @@ My skills and workflows for Claude Code and Codex. [Install them](#install) or o
 
 ## Skills
 
-- **Auto** skills apply when the task fits. The phrases below are examples.
-- **On request** workflows start when you ask for them. Say the phrase, describe the same task, or use a command like `/port-this` in Claude Code or `$port-this` in Codex.
-
-OpLoop's [benchmark checklist](skills/oploop/references/benchmark-checklist.md) applies to performance claims. The full optimization loop runs on request.
+**Auto** skills apply when the task fits. For **On request** skills, describe the task or use the skill name, like `/project-goals` in Claude Code or `$project-goals` in Codex.
 
 ### Plan a project
 
@@ -18,6 +15,14 @@ OpLoop's [benchmark checklist](skills/oploop/references/benchmark-checklist.md) 
 | [`grill-with-docs`](skills/grill-with-docs/SKILL.md) | On request | "grill with docs" | Interviews you in chat and records agreed terms and decisions in the glossary and ADRs. |
 | [`domain-modeling`](skills/domain-modeling/SKILL.md) | Auto | "model the domain" | Records project terms and design decisions. |
 | [`stack-diagram`](skills/stack-diagram/SKILL.md) | Auto | "draw the architecture" | Shows how services connect in HTML, PNG, or React. |
+
+### Decide what to build
+
+| Skill | Mode | Example or scope | What it does |
+| --- | --- | --- | --- |
+| [`design-principles`](skills/design-principles/SKILL.md) | On request | "derive principles from my commits" | Finds recurring choices and cites the commits behind them. |
+| [`project-goals`](skills/project-goals/SKILL.md) | On request | "measure project success" | Defines one outcome for the project and one metric per part, then measures them. |
+| [`empirical-research`](skills/empirical-research/SKILL.md) | On request | "test whether this feature is worth building" | Tests an idea against principles and goals, or checks whether they predict past decisions. |
 
 ### Build and review code
 
@@ -45,6 +50,8 @@ OpLoop's [benchmark checklist](skills/oploop/references/benchmark-checklist.md) 
 | [`review-animations`](skills/review-animations/SKILL.md) | Auto | "review my animations" | Reviews motion code against a strict bar. |
 
 ### Measure and optimize
+
+OpLoop's [benchmark checklist](skills/oploop/references/benchmark-checklist.md) applies to performance claims. The full loop runs on request.
 
 | Skill | Mode | Example or scope | What it does |
 | --- | --- | --- | --- |
