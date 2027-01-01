@@ -39,15 +39,14 @@ My skills and workflows for Claude Code and Codex. [Install them](#install) or o
 
 | Skill | Mode | Example or scope | What it does |
 | --- | --- | --- | --- |
+| [`ui-research`](skills/ui-research/SKILL.md) | Auto | "how do other apps handle this?" | Compares real interfaces, source code, and docs to recommend one approach for your project. |
 | [`prototype`](skills/prototype/SKILL.md) | On request | "prototype this" | Builds variants you can compare in a live preview. |
 | [`pick-ui-library`](skills/pick-ui-library/SKILL.md) | Auto | "which library should I use for this" | Picks a UI library for the task from a curated list. |
-| [`emil-design-eng`](skills/emil-design-eng/SKILL.md) | Auto | "polish this interaction" | Refines press states, hover effects, and transitions. |
-| [`animate`](skills/animate/SKILL.md) | Auto | "animate this" | Builds one animation, or decides that none is needed. |
+| [`emil-design-eng`](skills/emil-design-eng/SKILL.md) | Auto | "animate this" | Builds a new animation or polishes an interaction, including hover and press states. |
 | [`choreograph`](skills/choreograph/SKILL.md) | Auto | "choreograph this" | Sets the order and overlap of related animations. |
-| [`find-animation-opportunities`](skills/find-animation-opportunities/SKILL.md) | Auto | "what could animate here" | Finds places that would benefit from motion. Changes no code. |
-| [`remove-animations`](skills/remove-animations/SKILL.md) | Auto | "this feels over-animated" | Removes motion that slows the interface down or has no purpose. |
-| [`improve-animations`](skills/improve-animations/SKILL.md) | Auto | "improve the animations" | Audits the motion in a codebase and writes plans to fix it. Changes no code. |
-| [`review-animations`](skills/review-animations/SKILL.md) | Auto | "review my animations" | Reviews motion code against a strict bar. |
+| [`improve-animations`](skills/improve-animations/SKILL.md) | Auto | "review my animations" | Reviews and fixes existing motion, finds missing transitions, and removes distracting effects. |
+
+If you installed the earlier hstack skills, replace `animate` with `emil-design-eng`. Use `improve-animations` for `find-animation-opportunities`, `remove-animations`, and `review-animations`. Copying the new folders leaves the four old folders in place.
 
 ### Measure and optimize
 
@@ -120,8 +119,7 @@ For one skill, replace `skills/*` with its folder, such as `skills/pr`. Some ski
 
 - `grill-with-docs` uses `grilling` and `domain-modeling`.
 - `prepare-repositories` and `port-this` use `enforce-rules` for checks.
-- `emil-design-eng`, `animate`, and `find-animation-opportunities` use `choreograph` for group animations.
-- `animate` reads `pick-ui-library` when the task needs a component such as a toast or a dropdown.
+- `emil-design-eng` uses `choreograph` for group animations and `pick-ui-library` for components.
 - `eval-skills` pairs with `write-skills`.
 
 ## Requirements

@@ -9,7 +9,6 @@
     "blast-radius": "Omit the referrals to how, why, and arena, which are not installed in hstack.",
     "prune": "Merged from prune-complexity and prune-dead, then rewritten without size targets.",
     "pr": "Rewritten around a plain summary. Follows the repo template first.",
-    "review-animations": "Remove disable-model-invocation, so a plain request starts it.",
     "pick-ui-library": "Remove disable-model-invocation, so a plain request starts it."
   },
   "sources": {
@@ -32,17 +31,14 @@
     },
     "emilkowalski/skills": {
       "branch": "main",
-      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "commit": "f5ea3bc7340940483154e298c5c30905bad43b94",
       "skills": {
-        "animate": "skills/animate",
         "choreograph": "skills/choreograph",
         "emil-design-eng": "skills/emil-design-eng",
-        "find-animation-opportunities": "skills/find-animation-opportunities",
         "improve-animations": "skills/improve-animations",
         "pick-ui-library": "skills/pick-ui-library",
         "prototype": "skills/prototype",
-        "remove-animations": "skills/remove-animations",
-        "review-animations": "skills/review-animations"
+        "ui-research": "skills/ui-research"
       }
     },
     "kunchenguid/axi": {
